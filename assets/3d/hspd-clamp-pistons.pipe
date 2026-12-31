@@ -1,11 +1,11 @@
 # CV. Kencana Adhi Saka — Hero 3D HSPD Part 2: Moving Hydraulic Piston Rods & Press Crosshead
-# Slides smoothly DOWN & UP along vertical axis during real-time scroll simulation!
+# Elevated cleanly above red cylinder flanges (z=1.31) so full stroke (-0.44m) has ZERO clipping!
 
-_rod_l = cyl(0.048, 0.62, at=(0.04, -0.28, 1.36), segs=24)
-_rod_r = cyl(0.048, 0.62, at=(0.04,  0.28, 1.36), segs=24)
-pistons = _rod_l | add(_rod_r) | mat("chrome", color="#e8ebee", metallic=0.96, roughness=0.09, aniso=0.45)
+_rod_l = cyl(0.056, 0.80, at=(0.04, -0.28, 1.56), segs=24)
+_rod_r = cyl(0.056, 0.80, at=(0.04,  0.28, 1.56), segs=24)
+pistons = _rod_l | add(_rod_r) | mat("steel", color="#eef3f8", metallic=0.72, roughness=0.24, aniso=0.45)
 
-# Heavy Crosshead Clamping Yoke bridging both piston rods around the concrete pile
-_yoke_raw = box(0.32, 0.72, 0.14, at=(0.04, 0, 1.62)) | bevel(all, 0.018, segs=2)
-_pile_hole = box(0.20, 0.20, 0.24, at=(0.04, 0, 1.62))
-clamp_yoke = _yoke_raw | cut(_pile_hole) | mat("brass", color="#d9a441", metallic=0.88, roughness=0.24, wear=0.22)
+# Heavy Crosshead Clamping Yoke bridging both piston rods cleanly around the 0.18m concrete pile
+_yoke_raw = box(0.32, 0.68, 0.16, at=(0.04, 0, 1.90)) | bevel(all, 0.018, segs=2)
+_pile_hole = box(0.22, 0.22, 0.28, at=(0.04, 0, 1.90))
+clamp_yoke = _yoke_raw | cut(_pile_hole) | mat("brass", color="#d9a441", metallic=0.84, roughness=0.28, wear=0.22)

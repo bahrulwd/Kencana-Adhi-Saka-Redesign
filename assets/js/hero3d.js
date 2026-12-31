@@ -344,12 +344,12 @@ import { ShaderPass } from 'https://esm.sh/three@0.170.0/examples/jsm/postproces
           m.metalness = Math.min(m.metalness ?? 0.05, 0.06);
           m.envMapIntensity = 0.65;
         } else if (kind === 'clamp') {
-          // Pistons & brass yoke: crisp metallic reflections + machined micro-grain
+          // Satin machined chrome rods & brass yoke: bright readable highlights
           m.bumpMap = steelBump;
           m.bumpScale = 0.008;
-          m.roughness = Math.min(m.roughness ?? 0.32, 0.28);
-          m.metalness = Math.max(m.metalness ?? 0.75, 0.82);
-          m.envMapIntensity = 1.65;
+          m.roughness = Math.max(m.roughness ?? 0.28, 0.24);
+          m.metalness = Math.min(m.metalness ?? 0.75, 0.76);
+          m.envMapIntensity = 1.45;
         } else {
           // Heavy HSPD steel body: weathered painted steel + specular edge catch
           m.bumpMap = steelBump;
@@ -543,11 +543,14 @@ import { ShaderPass } from 'https://esm.sh/three@0.170.0/examples/jsm/postproces
           col = acc;
         }
         // Split-tone industrial cinema LUT: cool graphite shadows + warm golden highlights
+        // Clamp col to [0, 1] before S-curve so HDR specular highlights NEVER invert to green/cyan!
+        col = clamp(col, 0.0, 1.0);
         float luma = dot(col, vec3(0.299, 0.587, 0.114));
         vec3 shadowTint = vec3(0.92, 0.96, 1.04);
         vec3 highlightTint = vec3(1.06, 1.01, 0.93);
         col *= mix(shadowTint, highlightTint, smoothstep(0.18, 0.78, luma));
-        col = mix(col, col * col * (3.0 - 2.0 * col), 0.18);
+        vec3 c = clamp(col, 0.0, 1.0);
+        col = mix(col, c * c * (3.0 - 2.0 * c), 0.18);
         col *= 1.0 - smoothstep(0.38, 0.95, dist) * uVignette;
         col += (rand(vUv + fract(uTime)) - 0.5) * uGrain;
         gl_FragColor = vec4(col, tex.a);
@@ -690,7 +693,8 @@ import { ShaderPass } from 'https://esm.sh/three@0.170.0/examples/jsm/postproces
 
     pileGroup.position.y = 0.95 - drive * 1.90;
     const strokeCycle = Math.sin(drive * Math.PI * 2.5);
-    clampGroup.position.y = -0.18 - Math.abs(strokeCycle) * 0.34 * (drive < 0.98 ? 1 : 0);
+    // Stroke cleanly between 0.0 (yoke bottom z=1.82) and -0.44 (yoke bottom z=1.38 > cylinder flange z=1.31!)
+    clampGroup.position.y = -Math.abs(strokeCycle) * 0.44 * (drive < 0.98 ? 1 : 0);
 
     // Only re-render soft shadow map when pile/clamp is actively moving!
     if (driveVel > 0.001) {

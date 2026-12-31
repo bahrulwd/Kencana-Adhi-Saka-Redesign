@@ -28,9 +28,9 @@ _cyl_r = cyl(0.084, 0.88, at=(0.04,  0.28, 0.86), segs=28)
 _cyl_flange = cyl(0.108, 0.06, at=[(0.04, -0.28, 1.28), (0.04, 0.28, 1.28)], segs=28)
 chassis_enamel = _deck | add(_clamp_housing) | add(_legs) | add(_leg_caps) | add(_cyl_l) | add(_cyl_r) | add(_cyl_flange) | mat("plastic", color="#881e1e", metallic=0.32, roughness=0.32, clearcoat=0.38, wear=0.26, dirt=0.30)
 
-# 3. Flexible Hydraulic Hoses
-_hose1 = tube([(0.04, -0.36, 1.18), (-0.12, -0.44, 0.96), (-0.18, -0.40, 0.64), (-0.12, -0.34, 0.46)], r=0.017)
-_hose2 = tube([(0.04,  0.36, 1.18), (-0.12,  0.44, 0.96), (-0.18,  0.40, 0.64), (-0.12,  0.34, 0.46)], r=0.017)
+# 3. Flexible Hydraulic Hoses (routed cleanly tight to cylinder barrels, clear of crane boom)
+_hose1 = tube([(0.04, -0.35, 1.22), (-0.08, -0.37, 0.96), (-0.14, -0.36, 0.64), (-0.10, -0.33, 0.46)], r=0.015)
+_hose2 = tube([(0.04,  0.35, 1.22), (-0.08,  0.37, 0.96), (-0.14,  0.36, 0.64), (-0.10,  0.33, 0.46)], r=0.015)
 hoses = _hose1 | add(_hose2) | mat("rubber", color="#181717", roughness=0.68, wear=0.3)
 
 # 4. Heavy Cast-Iron Counterweight Blocks (F1)
@@ -38,25 +38,27 @@ _cw_l = box(0.24, 0.25, 0.42, at=[(-0.34 + i*0.26, -0.62, 0.63) for i in range(4
 _cw_r = box(0.24, 0.25, 0.42, at=[(-0.34 + i*0.26,  0.62, 0.63) for i in range(4)]) | bevel(all, 0.014, segs=2)
 counterweights = _cw_l | add(_cw_r) | mat("steel", color="#1c1919", metallic=0.70, roughness=0.50, wear=0.45, dirt=0.48)
 
-# 5. Operator Cabin (recessed dark tinted glass)
+# 5. Operator Cabin (recessed dark tinted glass + dark roof trim)
 _cab_outer = box(0.46, 0.42, 0.50, at=(0.58, 0.35, 0.72)) | bevel(all, 0.025, segs=2)
-_cab_cut_f = box(0.08, 0.32, 0.24, at=(0.79, 0.35, 0.76))
-_cab_cut_s = box(0.32, 0.08, 0.24, at=(0.58, 0.54, 0.76))
+_cab_cut_f = box(0.10, 0.32, 0.24, at=(0.79, 0.35, 0.76))
+_cab_cut_s = box(0.32, 0.48, 0.24, at=(0.58, 0.35, 0.76))
 cabin_shell = _cab_outer | cut(_cab_cut_f) | cut(_cab_cut_s) | mat("ceramic", color="#efeae2", roughness=0.28, wear=0.2)
 
-_glass_in = box(0.42, 0.38, 0.24, at=(0.58, 0.35, 0.76))
+_glass_in = box(0.40, 0.36, 0.23, at=(0.58, 0.35, 0.76))
 cabin_glass = _glass_in | mat("glass", color="#142029", metallic=0.18, roughness=0.06)
 
-# 6. Telescopic Crane Boom + Brass Hook + Cabin Beacon
-_turret = cyl(0.18, 0.26, at=(-0.60, -0.18, 0.58), segs=28)
-_boom_lower = box(1.02, 0.15, 0.17, at=(0, 0, 0)) | bevel(all, 0.016, segs=2) | move(0.46, 0, 0) | rot(0, -48, 14) | move(-0.60, -0.18, 0.70)
+# 6. Rear-Side-Mounted Telescopic Crane Boom (y = +0.48 -> z = -0.48 in Three.js, cleanly BEHIND the pile & yoke!)
+_turret = cyl(0.15, 0.26, at=(-0.68, 0.48, 0.58), segs=28)
+_boom_lower = box(1.12, 0.14, 0.16, at=(0, 0, 0)) | bevel(all, 0.016, segs=2) | move(0.56, 0, 0) | rot(0, -54, 0) | move(-0.68, 0.48, 0.72)
 boom_red = _turret | add(_boom_lower) | mat("plastic", color="#982222", metallic=0.34, roughness=0.30, clearcoat=0.38)
 
-_boom_upper = box(0.86, 0.11, 0.12, at=(0, 0, 0)) | bevel(all, 0.012, segs=2) | move(1.30, 0, 0) | rot(0, -48, 14) | move(-0.60, -0.18, 0.70)
-boom_tip = _boom_upper | mat("steel", color="#1d1b1b", metallic=0.80, roughness=0.32, aniso=0.5)
+_boom_upper = box(0.96, 0.10, 0.11, at=(0, 0, 0)) | bevel(all, 0.012, segs=2) | move(1.46, 0, 0) | rot(0, -54, 0) | move(-0.68, 0.48, 0.72)
+_sheave = cyl(0.065, 0.04, segs=20) | rot(90, 0, 0) | move(0.45, 0.48, 2.26)
+boom_tip = _boom_upper | add(_sheave) | mat("steel", color="#1d1b1b", metallic=0.80, roughness=0.32, aniso=0.5)
 
-_cable = cyl(0.008, 0.58, at=(0.50, 0.08, 1.66), segs=12)
-_hook_blk = box(0.09, 0.065, 0.11, at=(0.50, 0.08, 1.36)) | bevel(all, 0.014, segs=2)
-_hook_ring = torus(0.032, 0.010, segs=18) | rot(90, 0, 0) | move(0.50, 0.08, 1.28)
+# Cable & Hook Block hanging straight down from exact boom tip (0.45, 0.48, 2.26) — clear behind cabin & yoke!
+_cable = cyl(0.009, 0.62, at=(0.45, 0.48, 1.95), segs=12)
+_hook_blk = box(0.09, 0.07, 0.11, at=(0.45, 0.48, 1.60)) | bevel(all, 0.014, segs=2)
+_hook_ring = torus(0.032, 0.010, segs=18) | rot(90, 0, 0) | move(0.45, 0.48, 1.52)
 _beacon = cyl(0.036, 0.065, at=(0.58, 0.35, 0.99), segs=18)
 brass_hw = _cable | add(_hook_blk) | add(_hook_ring) | add(_beacon) | mat("brass", color="#e0aa42", metallic=0.92, roughness=0.20)

@@ -495,18 +495,18 @@
     ctx.fill();
   }
 
-  /* ─── SECTION ROUTES ACROSS THE WEBSITE ─── */
+  /* ─── SECTION ROUTES ACROSS THE WEBSITE (Generous spacing on mobile so vehicles never crowd!) ─── */
   const ROUTES = {
-    '#tentang': [{ type: 'drone', dir: 1, dur: 9200, path: (s, L) => [-0.12 * L + s * 1.24 * L, 54 - Math.sin(s * Math.PI) * 32], scale: 0.92 }],
-    '#layanan-kami': [{ type: 'truck', dir: -1, dur: 11200, path: (s, L) => [-0.14 * L + s * 1.28 * L, 34], scale: 0.92 }],
+    '#tentang': [{ type: 'drone', dir: 1, dur: 9600, path: (s, L) => [-0.14 * L + s * 1.28 * L, 54 - Math.sin(s * Math.PI) * 32], scale: 0.92 }],
+    '#layanan-kami': [{ type: 'truck', dir: -1, dur: 11400, path: (s, L) => [-0.16 * L + s * 1.32 * L, 34], scale: 0.92 }],
     '#produk-3d': [{ type: 'orbit', dir: 1, dur: 18000 }],
-    '#alur-kerja': [{ type: 'drone', dir: 1, dur: 8800, path: (s, L) => [-0.14 * L + s * 1.28 * L, 48 + Math.sin(s * Math.PI * 1.5) * 28], scale: 1.05 }],
-    '#referensi-proyek': [{ type: 'drone', dir: -1, dur: 9800, path: (s, L) => [-0.12 * L + s * 1.24 * L, 42 - Math.sin(s * Math.PI) * 24], scale: 0.88 }],
-    // Grounded 3-vehicle convoy driving flush right on top edge of footer.foot (scales cleanly for mobile!)
+    '#alur-kerja': [{ type: 'drone', dir: 1, dur: 9200, path: (s, L) => [-0.16 * L + s * 1.32 * L, 48 + Math.sin(s * Math.PI * 1.5) * 28], scale: 1.0 }],
+    '#referensi-proyek': [{ type: 'drone', dir: -1, dur: 10200, path: (s, L) => [-0.14 * L + s * 1.28 * L, 42 - Math.sin(s * Math.PI) * 24], scale: 0.88 }],
+    // Grounded 3-vehicle convoy driving flush right on top edge of footer.foot (wide gap on mobile!)
     'footer.foot': [
-      { type: 'roller', dir: 1, dur: 13500, delay: 0,    path: (s, L) => [-0.12 * L + s * 1.24 * L, -19.5 * (isMobile() ? 0.68 : 1)], scale: 0.96 },
-      { type: 'mixer',  dir: 1, dur: 13500, delay: 1450, path: (s, L) => [-0.12 * L + s * 1.24 * L, -19.5 * (isMobile() ? 0.68 : 1)], scale: 0.98 },
-      { type: 'truck',  dir: 1, dur: 13500, delay: 3250, path: (s, L) => [-0.12 * L + s * 1.24 * L, -19.5 * (isMobile() ? 0.68 : 1)], scale: 0.98 }
+      { type: 'roller', dir: 1, dur: 13500, delay: 0,    mobDelay: 0,    path: (s, L) => [-0.16 * L + s * 1.32 * L, -19.5 * (isMobile() ? 0.58 : 1)], scale: 0.96 },
+      { type: 'mixer',  dir: 1, dur: 13500, delay: 1650, mobDelay: 3800, path: (s, L) => [-0.16 * L + s * 1.32 * L, -19.5 * (isMobile() ? 0.58 : 1)], scale: 0.98 },
+      { type: 'truck',  dir: 1, dur: 13500, delay: 3600, mobDelay: 7900, path: (s, L) => [-0.16 * L + s * 1.32 * L, -19.5 * (isMobile() ? 0.58 : 1)], scale: 0.98 }
     ]
   };
 
@@ -540,15 +540,20 @@
       for (const r of z.routes) {
         if (now > r.readyAt) {
           const rect = z.el.getBoundingClientRect();
+          const mob = isMobile();
+          const dly = mob && r.mobDelay != null ? r.mobDelay : (r.delay || 0);
+          const dur = mob && r.type !== 'orbit' ? Math.round(r.dur * 0.85) : r.dur;
           active.push({
             ...r,
+            dur,
             z,
-            t0: now + (r.delay || 0),
+            t0: now + dly,
             baseY: rect.top + window.scrollY,
             L: rect.width,
             trail: []
           });
-          r.readyAt = now + (r.delay || 0) + r.dur + (r.type === 'orbit' ? -200 : 2800);
+          const cooldown = r.type === 'orbit' ? -200 : (mob ? 7200 : 3200);
+          r.readyAt = now + dly + dur + cooldown;
         }
       }
     }
@@ -616,7 +621,7 @@
       } else {
         drawRibbon(f.trail, f.type === 'drone' ? 5.5 : 4.5, now);
         if (!done) {
-          const sc = (f.scale || 1) * (isMobile() ? 0.68 : 1);
+          const sc = (f.scale || 1) * (isMobile() ? 0.58 : 1);
           if (f.type === 'drone') drawDrone(f.x, screenY, sc, f.ang || 0, f.dir, now);
           else if (f.type === 'mixer') drawMixerTruck(f.x, screenY, sc, f.ang || 0, f.dir, now);
           else if (f.type === 'roller') drawRoller(f.x, screenY, sc, f.ang || 0, f.dir, now);

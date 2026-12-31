@@ -944,25 +944,39 @@ body.has-hero3d .hdr:not(.is-solid):not(:has(.nav.is-open)) .menu-btn {
   .voice__quote { font-size: clamp(21px, 5.8vw, 28px); line-height: 1.18; }
   .tile { padding: 18px; }
 
-  /* 4 Pilar Layanan: Horizontal Scroll-Snap Carousel on Mobile (zero endless stacking!) */
+  /* 4 Pilar Layanan: Faithful Sticky Stacking Folder Cards on Mobile (zero clipped tabs!) */
   .folders {
-    display: flex;
-    gap: 14px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: 12px;
-    margin-inline: calc(var(--pad) * -1);
-    padding-inline: var(--pad);
-    scrollbar-width: none;
+    --tab-h: 36px;
+    --fr: 24px;
+    --tr: 18px;
+    display: grid;
+    gap: 26px;
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
   }
-  .folders::-webkit-scrollbar { display: none; }
-  .folder { flex: 0 0 86%; scroll-snap-align: start; position: relative; top: auto; }
-  .folder__tab { left: 16px !important; transform: none !important; height: 36px; font-size: 13px; padding: 0 14px; }
-  .folder__body { min-height: 0; padding: 10px 10px 16px; border-radius: 24px; }
+  .folder {
+    position: sticky;
+    top: calc(68px + var(--i, 0) * 34px);
+  }
+  .folder__tab {
+    left: calc(var(--fr) + var(--tr) + var(--p, 0) * (100% - 2 * var(--fr) - 2 * var(--tr)));
+    transform: translateX(calc(var(--p, 0) * -100%));
+    height: var(--tab-h);
+    font-size: 12.5px;
+    padding: 0 14px;
+  }
+  .folder__body {
+    min-height: 0;
+    padding: 10px 10px 18px;
+    border-radius: var(--fr);
+    display: grid;
+    gap: 12px;
+  }
   .folder__photo { position: relative; inset: auto; aspect-ratio: 16 / 10; border-radius: 16px; width: 100%; }
-  .folder__cut { max-width: 100%; margin-top: 0; padding: 14px 6px 0; border-radius: 0; gap: 12px; }
-  .folder__lead { font-size: 18px; }
+  .folder__cut { max-width: 100%; margin-top: 0; padding: 6px 6px 0; border-radius: 0; gap: 12px; }
+  .folder__cut .fil { display: none; }
+  .folder__lead { font-size: 18px; line-height: 1.22; }
   .folder__specs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
   .folder__specs > div:last-child { display: none; }
   .folder__specs dt { font-size: 11px; }

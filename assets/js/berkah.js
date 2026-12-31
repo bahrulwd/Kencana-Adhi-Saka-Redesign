@@ -498,6 +498,7 @@
   /* ─── SECTION ROUTES ACROSS THE WEBSITE (Generous spacing on mobile so vehicles never crowd!) ─── */
   const ROUTES = {
     '#tentang': [{ type: 'drone', dir: 1, dur: 9600, path: (s, L) => [-0.14 * L + s * 1.28 * L, 54 - Math.sin(s * Math.PI) * 32], scale: 0.92 }],
+    '#projects-hero': [{ type: 'drone', dir: 1, dur: 9400, path: (s, L) => [-0.14 * L + s * 1.28 * L, 36 - Math.sin(s * Math.PI) * 24], scale: 0.92 }],
     '#layanan-kami': [{ type: 'truck', dir: -1, dur: 11400, path: (s, L) => [-0.16 * L + s * 1.32 * L, 34], scale: 0.92 }],
     '#produk-3d': [{ type: 'orbit', dir: 1, dur: 18000 }],
     '#alur-kerja': [{ type: 'drone', dir: 1, dur: 9200, path: (s, L) => [-0.16 * L + s * 1.32 * L, 48 + Math.sin(s * Math.PI * 1.5) * 28], scale: 1.0 }],

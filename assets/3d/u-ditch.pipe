@@ -1,0 +1,23 @@
+# CV. Kencana Adhi Saka — Photorealistic 3D Precast U-Ditch + Heavy Duty Slotted Cover
+_u_outer = box(0.96, 1.35, 0.84, at=(0, 0, 0.42)) | bevel(all, 0.022, segs=2)
+_u_cavity = box(0.72, 1.45, 0.72, at=(0, 0, 0.50))
+_u_ledge = box(0.80, 1.45, 0.07, at=(0, 0, 0.82))
+u_body = _u_outer | cut(_u_cavity) | cut(_u_ledge) | mat("concrete", shader="noise", color="#c7c1b7", color2="#948d82", roughness=0.84, grime=0.44, dirt=0.40, wear=0.38, rough_var=0.48)
+
+_slab = box(0.78, 0.64, 0.078, at=(0, 0.32, 0.83)) | bevel(all, 0.012, segs=2)
+_slot1 = box(0.052, 0.22, 0.12, at=(-0.18, 0.32, 0.83))
+_slot2 = box(0.052, 0.22, 0.12, at=( 0.00, 0.32, 0.83))
+_slot3 = box(0.052, 0.22, 0.12, at=( 0.18, 0.32, 0.83))
+cover_slab = _slab | cut(_slot1) | cut(_slot2) | cut(_slot3) | mat("concrete", shader="noise", color="#b4aea4", color2="#847d73", roughness=0.80, grime=0.42, dirt=0.38, wear=0.35)
+
+_stripe = box(0.016, 0.86, 0.09, at=(0.486, 0, 0.42)) | bevel(all, 0.004, segs=2)
+maroon_mark = _stripe | mat("plastic", color="#662323", metallic=0.2, roughness=0.36, clearcoat=0.3, wear=0.25)
+
+_pins = cyl(0.019, 0.042, at=[(-0.32, 0.56, 0.87), (0.32, 0.56, 0.87)], segs=16)
+brass_pins = _pins | mat("brass", color="#cfa044", metallic=0.90, roughness=0.24, wear=0.25)
+
+world(top="#fff8ee", horizon="#e9dfd2", bottom="#5a4f46", strength=1.15)
+light("area", at=(-2.3, -2.7, 2.9), look=(0, 0, 0.45), power=480, size=1.9, color="#fff6ea")
+light("area", at=(2.5, 2.0, 2.4), look=(0, 0, 0.45), power=340, size=1.6, color="#ffe8cc")
+camera((1.88, -2.18, 1.35), (0, 0, 0.42), fov=35)
+render(size=(760, 760), spp=40, tonemap="agx", transparent=true, ground=false)

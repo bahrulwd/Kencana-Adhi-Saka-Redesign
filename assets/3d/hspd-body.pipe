@@ -1,0 +1,62 @@
+# CV. Kencana Adhi Saka — Hero 3D HSPD Part 1: Static Main Machine Body (origin 0,0,0)
+# Designed to pair with hspd-clamp-pistons.glb & hspd-pile.glb in Three.js real-time pile driving simulation!
+
+# 1. Heavy Welded Steel Walking Pontoons & Cross Beams
+_boat_l = box(2.15, 0.40, 0.16, at=(0, -0.56, 0.08)) | bevel(all, 0.025, segs=2)
+_boat_r = box(2.15, 0.40, 0.16, at=(0,  0.56, 0.08)) | bevel(all, 0.025, segs=2)
+_rail_l = box(1.92, 0.08, 0.06, at=(0, -0.56, 0.19)) | bevel(all, 0.01, segs=2)
+_rail_r = box(1.92, 0.08, 0.06, at=(0,  0.56, 0.19)) | bevel(all, 0.01, segs=2)
+_cross_f = box(0.28, 1.38, 0.14, at=(0.58, 0, 0.22)) | bevel(all, 0.018, segs=2)
+_cross_b = box(0.28, 1.38, 0.14, at=(-0.58, 0, 0.22)) | bevel(all, 0.018, segs=2)
+# Center Ground Collar Ring (hollow so pile drives straight through!)
+_ring_out = cyl(0.30, 0.10, at=(0.04, 0, 0.05), segs=28)
+_ring_hole = cyl(0.20, 0.20, at=(0.04, 0, 0.05), segs=24)
+_ring = _ring_out | cut(_ring_hole)
+base_steel = _boat_l | add(_boat_r) | add(_rail_l) | add(_rail_r) | add(_cross_f) | add(_cross_b) | add(_ring) | mat("steel", color="#24201f", metallic=0.84, roughness=0.40, wear=0.4, dirt=0.45, aniso=0.55)
+
+# 2. Main Hydraulic Platform Deck & Twin Press Cylinder Barrels (hollow center shaft for pile!)
+_deck_raw = box(1.72, 1.28, 0.22, at=(0, 0, 0.36)) | bevel(all, 0.025, segs=2)
+_pile_slot = box(0.26, 0.26, 1.2, at=(0.04, 0, 0.45))
+_deck = _deck_raw | cut(_pile_slot)
+
+_clamp_housing = box(0.50, 0.50, 0.52, at=(0.04, 0, 0.66)) | bevel(all, 0.025, segs=2) | cut(_pile_slot)
+_leg_pts = [(0.68, -0.50, 0.34), (0.68, 0.50, 0.34), (-0.68, -0.50, 0.34), (-0.68, 0.50, 0.34)]
+_legs = cyl(0.072, 0.52, at=_leg_pts, segs=24)
+_leg_caps = cyl(0.092, 0.05, at=[(0.68, -0.50, 0.60), (0.68, 0.50, 0.60), (-0.68, -0.50, 0.60), (-0.68, 0.50, 0.60)], segs=24)
+_cyl_l = cyl(0.084, 0.88, at=(0.04, -0.28, 0.86), segs=28)
+_cyl_r = cyl(0.084, 0.88, at=(0.04,  0.28, 0.86), segs=28)
+_cyl_flange = cyl(0.108, 0.06, at=[(0.04, -0.28, 1.28), (0.04, 0.28, 1.28)], segs=28)
+chassis_enamel = _deck | add(_clamp_housing) | add(_legs) | add(_leg_caps) | add(_cyl_l) | add(_cyl_r) | add(_cyl_flange) | mat("plastic", color="#881e1e", metallic=0.32, roughness=0.32, clearcoat=0.38, wear=0.26, dirt=0.30)
+
+# 3. Flexible Hydraulic Hoses
+_hose1 = tube([(0.04, -0.36, 1.18), (-0.12, -0.44, 0.96), (-0.18, -0.40, 0.64), (-0.12, -0.34, 0.46)], r=0.017)
+_hose2 = tube([(0.04,  0.36, 1.18), (-0.12,  0.44, 0.96), (-0.18,  0.40, 0.64), (-0.12,  0.34, 0.46)], r=0.017)
+hoses = _hose1 | add(_hose2) | mat("rubber", color="#181717", roughness=0.68, wear=0.3)
+
+# 4. Heavy Cast-Iron Counterweight Blocks (F1)
+_cw_l = box(0.24, 0.25, 0.42, at=[(-0.34 + i*0.26, -0.62, 0.63) for i in range(4)]) | bevel(all, 0.014, segs=2)
+_cw_r = box(0.24, 0.25, 0.42, at=[(-0.34 + i*0.26,  0.62, 0.63) for i in range(4)]) | bevel(all, 0.014, segs=2)
+counterweights = _cw_l | add(_cw_r) | mat("steel", color="#1c1919", metallic=0.70, roughness=0.50, wear=0.45, dirt=0.48)
+
+# 5. Operator Cabin (recessed dark tinted glass)
+_cab_outer = box(0.46, 0.42, 0.50, at=(0.58, 0.35, 0.72)) | bevel(all, 0.025, segs=2)
+_cab_cut_f = box(0.08, 0.32, 0.24, at=(0.79, 0.35, 0.76))
+_cab_cut_s = box(0.32, 0.08, 0.24, at=(0.58, 0.54, 0.76))
+cabin_shell = _cab_outer | cut(_cab_cut_f) | cut(_cab_cut_s) | mat("ceramic", color="#efeae2", roughness=0.28, wear=0.2)
+
+_glass_in = box(0.42, 0.38, 0.24, at=(0.58, 0.35, 0.76))
+cabin_glass = _glass_in | mat("glass", color="#142029", metallic=0.18, roughness=0.06)
+
+# 6. Telescopic Crane Boom + Brass Hook + Cabin Beacon
+_turret = cyl(0.18, 0.26, at=(-0.60, -0.18, 0.58), segs=28)
+_boom_lower = box(1.02, 0.15, 0.17, at=(0, 0, 0)) | bevel(all, 0.016, segs=2) | move(0.46, 0, 0) | rot(0, -48, 14) | move(-0.60, -0.18, 0.70)
+boom_red = _turret | add(_boom_lower) | mat("plastic", color="#982222", metallic=0.34, roughness=0.30, clearcoat=0.38)
+
+_boom_upper = box(0.86, 0.11, 0.12, at=(0, 0, 0)) | bevel(all, 0.012, segs=2) | move(1.30, 0, 0) | rot(0, -48, 14) | move(-0.60, -0.18, 0.70)
+boom_tip = _boom_upper | mat("steel", color="#1d1b1b", metallic=0.80, roughness=0.32, aniso=0.5)
+
+_cable = cyl(0.008, 0.58, at=(0.50, 0.08, 1.66), segs=12)
+_hook_blk = box(0.09, 0.065, 0.11, at=(0.50, 0.08, 1.36)) | bevel(all, 0.014, segs=2)
+_hook_ring = torus(0.032, 0.010, segs=18) | rot(90, 0, 0) | move(0.50, 0.08, 1.28)
+_beacon = cyl(0.036, 0.065, at=(0.58, 0.35, 0.99), segs=18)
+brass_hw = _cable | add(_hook_blk) | add(_hook_ring) | add(_beacon) | mat("brass", color="#e0aa42", metallic=0.92, roughness=0.20)

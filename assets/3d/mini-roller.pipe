@@ -1,0 +1,36 @@
+# CV. Kencana Adhi Saka — 3D Miniature Vibratory Site Roller (Timeline & Footer Convoy)
+# 1. Heavy Steel Front Compactor Drum + Yoke
+_drum = cyl(0.32, 0.78, segs=32) | rot(90, 0, 0) | move(0.56, 0, 0.32)
+drum_steel = _drum | mat("steel", color="#565c64", metallic=0.88, roughness=0.32, aniso=0.65, wear=0.35, dirt=0.3)
+
+_yoke_l = box(0.46, 0.08, 0.24, at=(0.42, -0.44, 0.38)) | bevel(all, 0.018, segs=2)
+_yoke_r = box(0.46, 0.08, 0.24, at=(0.42,  0.44, 0.38)) | bevel(all, 0.018, segs=2)
+_yoke_c = box(0.24, 0.94, 0.22, at=(0.18, 0, 0.42)) | bevel(all, 0.02, segs=2)
+yoke = _yoke_l | add(_yoke_r) | add(_yoke_c) | mat("steel", color="#1e2226", metallic=0.78, roughness=0.42, wear=0.35)
+
+# 2. Rear Engine Body (Safety Gold / Signal Orange)
+_body = box(0.92, 0.68, 0.44, at=(-0.38, 0, 0.56)) | bevel(all, 0.05, segs=3)
+_step = box(0.32, 0.74, 0.14, at=(0.02, 0, 0.48)) | bevel(all, 0.02, segs=2)
+body_gold = _body | add(_step) | mat("plastic", color="#f2b63d", metallic=0.25, roughness=0.30, clearcoat=0.45, wear=0.22)
+
+# 3. Rear Rubber Tires + Rims
+_t1 = cyl(0.26, 0.18, segs=24) | rot(90, 0, 0)
+_r1 = cyl(0.13, 0.195, segs=20) | rot(90, 0, 0)
+tires = (_t1 | move(-0.56, -0.42, 0.26)) | add(_t1 | move(-0.56, 0.42, 0.26)) | mat("rubber", color="#18191b", roughness=0.76, dirt=0.4)
+rims  = (_r1 | move(-0.56, -0.42, 0.26)) | add(_r1 | move(-0.56, 0.42, 0.26)) | mat("steel", color="#e8562a", metallic=0.75, roughness=0.34)
+
+# 4. ROPS Canopy, Operator Seat & Amber Beacon
+_p1 = cyl(0.026, 0.66, at=(-0.06, -0.26, 1.04), segs=14)
+_p2 = cyl(0.026, 0.66, at=(-0.06,  0.26, 1.04), segs=14)
+_p3 = cyl(0.026, 0.66, at=(-0.56, -0.26, 1.04), segs=14)
+_p4 = cyl(0.026, 0.66, at=(-0.56,  0.26, 1.04), segs=14)
+_roof = box(0.68, 0.68, 0.07, at=(-0.31, 0, 1.38)) | bevel(all, 0.02, segs=2)
+_seat = box(0.26, 0.28, 0.28, at=(-0.22, 0, 0.88)) | bevel(all, 0.03, segs=2)
+canopy = _p1 | add(_p2) | add(_p3) | add(_p4) | add(_roof) | add(_seat) | mat("steel", color="#1c2226", metallic=0.76, roughness=0.38)
+beacon = cyl(0.052, 0.085, at=(-0.31, 0, 1.46), segs=20) | mat("plastic", color="#e8562a", roughness=0.18, clearcoat=0.8)
+
+world(top="#fff8ee", horizon="#e9dfd2", bottom="#5a4f46", strength=1.15)
+light("area", at=(-2.2, -3.2, 3.2), look=(0, 0, 0.62), power=560, size=2.4, color="#fff4e0")
+light("area", at=(2.8, 2.2, 2.4), look=(0, 0, 0.62), power=340, size=2.2, color="#d8ecff")
+camera((0.38, -3.25, 0.98), (0.0, 0.0, 0.62), fov=29)
+render(size=(640, 520), spp=36, tonemap="agx", transparent=true, ground=false)

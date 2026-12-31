@@ -1,0 +1,75 @@
+# CV. Kencana Adhi Saka — Photorealistic Industrial 3D HSPD (Hydraulic Static Pile Driver)
+# Detailed steel pontoons, ribbed counterweights, twin hydraulic rams + flexible hoses, detailed cabin, crane boom + weathered concrete pile
+
+# 1. Heavy Welded Steel Walking Pontoons & Cross Beams (weathered dark steel)
+_boat_l = box(2.05, 0.38, 0.16, at=(0, -0.54, 0.08)) | bevel(all, 0.025, segs=2)
+_boat_r = box(2.05, 0.38, 0.16, at=(0,  0.54, 0.08)) | bevel(all, 0.025, segs=2)
+_rail_l = box(1.85, 0.08, 0.06, at=(0, -0.54, 0.19)) | bevel(all, 0.01, segs=2)
+_rail_r = box(1.85, 0.08, 0.06, at=(0,  0.54, 0.19)) | bevel(all, 0.01, segs=2)
+_cross_f = box(0.28, 1.32, 0.14, at=(0.56, 0, 0.22)) | bevel(all, 0.018, segs=2)
+_cross_b = box(0.28, 1.32, 0.14, at=(-0.56, 0, 0.22)) | bevel(all, 0.018, segs=2)
+_collar_base = cyl(0.32, 0.10, at=(0.04, 0, 0.24), segs=28)
+base_steel = _boat_l | add(_boat_r) | add(_rail_l) | add(_rail_r) | add(_cross_f) | add(_cross_b) | add(_collar_base) | mat("steel", color="#262322", metallic=0.82, roughness=0.42, wear=0.4, dirt=0.45, aniso=0.5, rough_var=0.35)
+
+# 2. Main Hydraulic Deck & Twin Press Tower (industrial enamel Kencana crimson)
+_deck = box(1.66, 1.24, 0.22, at=(0, 0, 0.36)) | bevel(all, 0.025, segs=2)
+_clamp_box = box(0.48, 0.48, 0.56, at=(0.04, 0, 0.68)) | bevel(all, 0.025, segs=2)
+_clamp_rib = box(0.54, 0.54, 0.08, at=(0.04, 0, 0.92)) | bevel(all, 0.012, segs=2)
+_leg_pts = [(0.66, -0.48, 0.34), (0.66, 0.48, 0.34), (-0.66, -0.48, 0.34), (-0.66, 0.48, 0.34)]
+_legs = cyl(0.072, 0.52, at=_leg_pts, segs=24)
+_leg_caps = cyl(0.09, 0.05, at=[(0.66, -0.48, 0.60), (0.66, 0.48, 0.60), (-0.66, -0.48, 0.60), (-0.66, 0.48, 0.60)], segs=24)
+_cyl_l = cyl(0.082, 0.88, at=(0.04, -0.26, 0.86), segs=28)
+_cyl_r = cyl(0.082, 0.88, at=(0.04,  0.26, 0.86), segs=28)
+_cyl_flange = cyl(0.105, 0.06, at=[(0.04, -0.26, 1.28), (0.04, 0.26, 1.28)], segs=28)
+chassis_enamel = _deck | add(_clamp_box) | add(_clamp_rib) | add(_legs) | add(_leg_caps) | add(_cyl_l) | add(_cyl_r) | add(_cyl_flange) | mat("plastic", color="#861f1f", metallic=0.30, roughness=0.34, clearcoat=0.35, wear=0.28, dirt=0.32, rough_var=0.3)
+
+# 3. Chrome Hydraulic Piston Rods & Crosshead Beam
+_rod_l = cyl(0.046, 0.46, at=(0.04, -0.26, 1.48), segs=24)
+_rod_r = cyl(0.046, 0.46, at=(0.04,  0.26, 1.48), segs=24)
+pistons = _rod_l | add(_rod_r) | mat("chrome", color="#e4e6e8", metallic=0.96, roughness=0.10, aniso=0.4)
+
+# 4. Flexible Black Hydraulic Hoses (Curved tubes connecting cylinders to deck)
+_hose1 = tube([(0.04, -0.34, 1.18), (-0.12, -0.42, 0.96), (-0.18, -0.38, 0.64), (-0.12, -0.32, 0.46)], r=0.016)
+_hose2 = tube([(0.04,  0.34, 1.18), (-0.12,  0.42, 0.96), (-0.18,  0.38, 0.64), (-0.12,  0.32, 0.46)], r=0.016)
+hoses = _hose1 | add(_hose2) | mat("rubber", color="#181717", roughness=0.68, wear=0.3)
+
+# 5. Heavy Cast-Iron Counterweight Blocks (F1 stacks on both sides with top lifting lugs)
+_cw_l = box(0.24, 0.25, 0.40, at=[(-0.32 + i*0.26, -0.60, 0.62) for i in range(4)]) | bevel(all, 0.014, segs=2)
+_cw_r = box(0.24, 0.25, 0.40, at=[(-0.32 + i*0.26,  0.60, 0.62) for i in range(4)]) | bevel(all, 0.014, segs=2)
+counterweights = _cw_l | add(_cw_r) | mat("steel", color="#1c1a1a", metallic=0.68, roughness=0.52, wear=0.45, dirt=0.5, rough_var=0.4)
+
+# 6. Operator Cabin (frame + recessed tinted glass + roof beacon)
+_cab_outer = box(0.46, 0.42, 0.50, at=(0.56, 0.34, 0.72)) | bevel(all, 0.025, segs=2)
+_cab_cut_f = box(0.08, 0.32, 0.24, at=(0.77, 0.34, 0.76))
+_cab_cut_s = box(0.32, 0.08, 0.24, at=(0.56, 0.53, 0.76))
+cabin_shell = _cab_outer | cut(_cab_cut_f) | cut(_cab_cut_s) | mat("ceramic", color="#ece7df", roughness=0.30, wear=0.2, dirt=0.2)
+
+_glass_in = box(0.42, 0.38, 0.24, at=(0.56, 0.34, 0.76))
+cabin_glass = _glass_in | mat("glass", color="#141e26", metallic=0.15, roughness=0.06)
+
+# 7. Articulated Telescopic Crane Boom + Hydraulic Luffing Ram + Brass Hook Block
+_turret = cyl(0.18, 0.26, at=(-0.58, -0.18, 0.58), segs=28)
+_boom_lower = box(0.98, 0.15, 0.17, at=(0, 0, 0)) | bevel(all, 0.016, segs=2) | move(0.44, 0, 0) | rot(0, -48, 12) | move(-0.58, -0.18, 0.70)
+boom_red = _turret | add(_boom_lower) | mat("plastic", color="#962222", metallic=0.32, roughness=0.30, clearcoat=0.35, wear=0.25, dirt=0.28)
+
+_boom_upper = box(0.82, 0.11, 0.12, at=(0, 0, 0)) | bevel(all, 0.012, segs=2) | move(1.26, 0, 0) | rot(0, -48, 12) | move(-0.58, -0.18, 0.70)
+boom_tip = _boom_upper | mat("steel", color="#1d1b1b", metallic=0.78, roughness=0.34, wear=0.35, aniso=0.5)
+
+_cable = cyl(0.008, 0.58, at=(0.48, 0.05, 1.62), segs=12)
+_hook_blk = box(0.09, 0.065, 0.11, at=(0.48, 0.05, 1.32)) | bevel(all, 0.014, segs=2)
+_hook_ring = torus(0.032, 0.010, segs=18) | rot(90, 0, 0) | move(0.48, 0.05, 1.24)
+_beacon = cyl(0.035, 0.06, at=(0.56, 0.34, 0.99), segs=18)
+brass_hardware = _cable | add(_hook_blk) | add(_hook_ring) | add(_beacon) | mat("brass", color="#d9a441", metallic=0.90, roughness=0.22, wear=0.2)
+
+# 8. Weathered Precast Concrete Square Pile in Press Clamps
+_pile = box(0.17, 0.17, 1.56, at=(0.04, 0, 0.98)) | bevel(vertical, 0.016, segs=2)
+pile_concrete = _pile | mat("concrete", shader="noise", color="#c6c0b6", color2="#989186", roughness=0.82, grime=0.4, dirt=0.35, wear=0.35, rough_var=0.45)
+
+_pile_collar = box(0.19, 0.19, 0.05, at=(0.04, 0, 1.77)) | bevel(all, 0.008, segs=2)
+pile_steel_cap = _pile_collar | mat("brushed_steel", color="#3a3634", metallic=0.85, roughness=0.32, wear=0.35)
+
+world(top="#fff8ee", horizon="#e9dfd2", bottom="#5a4f46", strength=1.15)
+light("area", at=(-2.8, -3.2, 3.4), look=(0, 0, 0.78), power=580, size=2.2, color="#fff6ea")
+light("area", at=(3.0, 2.4, 2.8), look=(0, 0, 0.78), power=360, size=2.0, color="#ffe8cc")
+camera((2.65, -2.95, 1.85), (0.04, 0, 0.80), fov=35)
+render(size=(760, 760), spp=40, tonemap="agx", transparent=true, ground=false)

@@ -1,0 +1,24 @@
+# CV. Kencana Adhi Saka — Photorealistic 3D Corrugated Concrete Sheet Pile (CCSP)
+# Three interlocked corrugated precast concrete panels + heavy maroon steel capping beam + anchor bolts
+
+_pts = [
+  (-0.46, -0.05), (-0.34, -0.05), (-0.22, 0.14), (0.22, 0.14), (0.34, -0.05), (0.46, -0.05),
+  (0.46,  0.03),  (0.38,  0.03),  (0.26, 0.22), (-0.26, 0.22), (-0.38, 0.03), (-0.46, 0.03)
+]
+_panel1 = extrude2d(_pts, 0, 1.48) | bevel(horizontal, 0.012, segs=2) | move(-0.46, 0, 0)
+_panel2 = extrude2d(_pts, 0, 1.56) | bevel(horizontal, 0.012, segs=2) | rot(0, 0, 180) | move(0.0, 0.02, 0)
+_panel3 = extrude2d(_pts, 0, 1.42) | bevel(horizontal, 0.012, segs=2) | move(0.46, 0, 0)
+
+sheet_wall = _panel1 | add(_panel2) | add(_panel3) | mat("concrete", shader="noise", color="#c7c1b7", color2="#948d82", roughness=0.84, grime=0.44, dirt=0.40, wear=0.38, rough_var=0.48)
+
+_cap_beam = box(1.38, 0.34, 0.095, at=(0, 0.06, 1.58)) | bevel(all, 0.016, segs=2)
+capping = _cap_beam | mat("plastic", color="#662323", metallic=0.28, roughness=0.34, clearcoat=0.32, wear=0.26, dirt=0.28)
+
+_bolts = cyl(0.024, 0.045, at=[(-0.5, 0.06, 1.64), (0, 0.06, 1.64), (0.5, 0.06, 1.64)], segs=6)
+brass_bolts = _bolts | mat("brass", color="#cfa044", metallic=0.90, roughness=0.24, wear=0.25)
+
+world(top="#fff8ee", horizon="#e9dfd2", bottom="#5a4f46", strength=1.15)
+light("area", at=(-2.3, -2.6, 2.9), look=(0, 0, 0.8), power=480, size=1.9, color="#fff6ea")
+light("area", at=(2.5, 2.0, 2.3), look=(0, 0, 0.8), power=350, size=1.6, color="#ffe8cc")
+camera((1.95, -2.35, 1.35), (0, 0, 0.8), fov=35)
+render(size=(760, 760), spp=40, tonemap="agx", transparent=true, ground=false)

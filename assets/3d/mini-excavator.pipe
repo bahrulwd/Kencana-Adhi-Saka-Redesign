@@ -1,0 +1,41 @@
+# CV. Kencana Adhi Saka — 3D Miniature Hydraulic Excavator (Companion & Convoy)
+# 1. Tracked Undercarriage
+_track_l = box(1.18, 0.24, 0.26, at=(0, -0.44, 0.13)) | bevel(all, 0.08, segs=3)
+_track_r = box(1.18, 0.24, 0.26, at=(0,  0.44, 0.13)) | bevel(all, 0.08, segs=3)
+_axle    = box(0.72, 0.88, 0.14, at=(0, 0, 0.18)) | bevel(all, 0.02, segs=2)
+_turret  = cyl(0.32, 0.10, at=(0, 0, 0.29), segs=28)
+tracks = _track_l | add(_track_r) | add(_axle) | add(_turret) | mat("rubber", color="#1d1e20", roughness=0.72, wear=0.38, dirt=0.4)
+
+# 2. Upper Rotating Body (Signal Construction Orange)
+_body = box(1.02, 0.86, 0.34, at=(-0.08, 0, 0.50)) | bevel(all, 0.05, segs=3)
+_hood = box(0.56, 0.80, 0.30, at=(-0.34, 0, 0.72)) | bevel(all, 0.05, segs=3)
+upper_orange = _body | add(_hood) | mat("plastic", color="#e8562a", metallic=0.28, roughness=0.32, clearcoat=0.42, wear=0.24, dirt=0.25)
+
+# 3. Operator Cabin + Tinted Glass + Amber Beacon
+_cab_out = box(0.54, 0.52, 0.56, at=(0.06, -0.14, 0.94)) | bevel(all, 0.04, segs=2)
+_cab_cut_f = box(0.14, 0.40, 0.34, at=(0.31, -0.14, 0.96))
+_cab_cut_s = box(0.38, 0.62, 0.34, at=(0.06, -0.14, 0.96))
+cab_frame = _cab_out | cut(_cab_cut_f) | cut(_cab_cut_s) | mat("steel", color="#1c2226", metallic=0.75, roughness=0.38, wear=0.25)
+cab_glass = box(0.46, 0.44, 0.42, at=(0.07, -0.14, 0.94)) | mat("glass", color="#1a2c38", roughness=0.06, ior=1.52)
+beacon = cyl(0.055, 0.085, at=(0.06, -0.14, 1.26), segs=20) | mat("plastic", color="#f2b63d", roughness=0.18, clearcoat=0.8)
+
+# 4. Articulated Boom, Dipper Arm, Hydraulic Piston & Steel Bucket (cleanly joined!)
+_boom = box(0.18, 0.16, 0.92, at=(0.56, 0.20, 0.86)) | bevel(all, 0.025, segs=2) | rot(0, 32, 0, origin=(0.34, 0.20, 0.52))
+_dipper = box(0.14, 0.13, 0.68, at=(0.94, 0.20, 0.90)) | bevel(all, 0.02, segs=2) | rot(0, -38, 0, origin=(0.76, 0.20, 1.18))
+boom_arm = _boom | add(_dipper) | mat("plastic", color="#e8562a", metallic=0.32, roughness=0.34, clearcoat=0.38, wear=0.32)
+
+_rod1 = cyl(0.032, 0.62, at=(0.48, 0.20, 0.74), segs=18) | rot(0, 34, 0, origin=(0.48, 0.20, 0.74))
+pistons = _rod1 | mat("chrome", color="#e2e8f0", metallic=0.98, roughness=0.12)
+
+_bucket_out = box(0.30, 0.26, 0.26, at=(1.08, 0.20, 0.58)) | bevel(all, 0.03, segs=2)
+_bucket_in  = box(0.22, 0.20, 0.22, at=(1.04, 0.20, 0.54))
+bucket = _bucket_out | cut(_bucket_in) | rot(0, 22, 0, origin=(1.02, 0.20, 0.68)) | mat("steel", color="#2c3034", metallic=0.84, roughness=0.42, wear=0.5, dirt=0.45)
+
+# Counterweight badge
+cw = box(0.18, 0.76, 0.26, at=(-0.60, 0, 0.52)) | bevel(all, 0.03, segs=2) | mat("steel", color="#222528", metallic=0.72, roughness=0.48, wear=0.4)
+
+world(top="#fff8ee", horizon="#e9dfd2", bottom="#5a4f46", strength=1.15)
+light("area", at=(-2.4, -3.0, 3.2), look=(0.2, 0, 0.6), power=560, size=2.2, color="#fff4e0")
+light("area", at=(2.8, 2.2, 2.4), look=(0.2, 0, 0.6), power=340, size=2.0, color="#d8ecff")
+camera((1.65, -4.35, 1.32), (0.28, 0.02, 0.58), fov=32)
+render(size=(640, 640), spp=36, tonemap="agx", transparent=true, ground=false)

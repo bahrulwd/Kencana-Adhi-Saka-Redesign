@@ -1,0 +1,15 @@
+# CV. Kencana Adhi Saka — Hero 3D HSPD Part 3: Moving Precast Concrete Square Pile K-500
+# Centered at (0.04, 0, z) matching HSPD center clamp axis — drives straight DOWN into ground on scroll!
+
+_shaft = box(0.18, 0.18, 2.20, at=(0.04, 0, 1.15)) | bevel(vertical, 0.016, segs=2)
+concrete_pile = _shaft | mat("concrete", shader="noise", color="#cdc7bd", color2="#968f84", roughness=0.82, grime=0.4, dirt=0.36, wear=0.35, rough_var=0.45)
+
+# Steel Splice Collar, Top Cap Plate, & Pointed Steel Pile Shoe
+_cap_top = box(0.195, 0.195, 0.055, at=(0.04, 0, 2.26)) | bevel(all, 0.008, segs=2)
+_mid_collar = box(0.192, 0.192, 0.05, at=(0.04, 0, 1.18)) | bevel(all, 0.006, segs=2)
+_shoe_tip = cone(0.12, 0.015, 0.16, at=(0.04, 0, 0.02), segs=4) | rot(0, 0, 45)
+steel_hardware = _cap_top | add(_mid_collar) | add(_shoe_tip) | mat("brushed_steel", color="#3a3634", metallic=0.86, roughness=0.32, wear=0.38)
+
+# Kencana Maroon Identification Stripe near top of pile
+_band = box(0.186, 0.186, 0.11, at=(0.04, 0, 1.98)) | bevel(vertical, 0.016, segs=2)
+maroon_band = _band | mat("plastic", color="#7a1d1d", metallic=0.22, roughness=0.34, clearcoat=0.3)

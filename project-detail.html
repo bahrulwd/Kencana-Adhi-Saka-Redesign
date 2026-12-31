@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detail Proyek — CV. Kencana Adhi Saka</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/kencana.css">
+</head>
+<body>
+<header class="hdr is-solid">
+  <div class="wrap hdr__in">
+    <a class="logo" href="index.html">
+      <img src="assets/img/logo-kencana.png" alt="CV. Kencana Adhi Saka">
+      <span class="logo__text"><span class="logo__name">Kencana Adhi Saka</span><span class="logo__sub">Piling &amp; Concrete Product</span></span>
+    </a>
+    <nav class="nav" id="site-nav">
+      <a class="link" href="index.html">Beranda</a>
+      <a class="link" href="index.html#layanan-kami">Layanan</a>
+      <a class="link is-active" href="projects.html">Proyek</a>
+      <a class="link" href="index.html#kontak">Kontak</a>
+    </nav>
+    <div class="hdr__tools">
+      <a class="btn btn--maroon btn--sm" href="projects.html">← Semua Proyek</a>
+    </div>
+  </div>
+</header>
+
+<main style="padding-top:110px">
+  <section class="sec sec--tight">
+    <div class="wrap" id="proj-root" style="max-width:1080px"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__base" style="margin-top:0;border-top:0;padding-top:0">
+      <p>© 2026 CV. Kencana Adhi Saka · <a href="projects.html" style="text-decoration:underline">Semua Proyek</a> · <a href="index.html#kontak" style="text-decoration:underline">Kontak</a></p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" id="wa-proj" href="https://wa.me/6282233222438" target="_blank" rel="noopener noreferrer">💬 Konsultasi Proyek Serupa</a>
+
+<script src="assets/js/data.js"></script>
+<script>
+  window.initKencanaCommon();
+  const id = parseInt(new URLSearchParams(location.search).get('id') || '1', 10);
+  const p = window.KENCANA_DATA.projects.find(x => x.id === id) || window.KENCANA_DATA.projects[0];
+  document.title = `${p.title} — CV. Kencana Adhi Saka`;
+  document.getElementById('wa-proj').href = `https://wa.me/6282233222438?text=${encodeURIComponent(`Halo CV. Kencana Adhi Saka, saya tertarik dengan ${p.title} dan ingin konsultasi proyek serupa.`)}`;
+
+  document.getElementById('proj-root').innerHTML = `
+    <a class="link" href="projects.html" style="display:inline-block;margin-bottom:20px;color:var(--c1)">← Kembali ke Semua Proyek</a>
+    <div class="form-card" style="padding:20px;gap:22px;margin-bottom:24px">
+      <div style="border-radius:22px;overflow:hidden;aspect-ratio:21/9;background:var(--dark-deep)">
+        <img src="${p.image}" alt="${p.title}" style="width:100%;height:100%;object-fit:cover">
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <span class="eyebrow">📍 ${p.location}</span>
+        <span class="eyebrow">${p.year}</span>
+        <span class="eyebrow">${p.sector}</span>
+        <span class="eyebrow">Status: ${p.status}</span>
+      </div>
+      <h1 class="h2">${p.title}</h1>
+      <p class="lead">${p.fullDescription}</p>
+    </div>
+
+    <div class="vm-grid" style="margin-top:0;margin-bottom:24px">
+      <div class="vm-card">
+        <span class="eyebrow">Klien &amp; Teknologi</span>
+        <h3>${p.client}</h3>
+        <ul class="vm-list">${p.technologies.map(t => `<li>${t}</li>`).join('')}</ul>
+      </div>
+      <div class="vm-card vm-card--dark">
+        <span class="eyebrow" style="background:rgba(255,255,255,.1);color:var(--c2);box-shadow:none">Tantangan &amp; Solusi Kencana</span>
+        <h3>Eksekusi Presisi di Lapangan</h3>
+        <ul class="vm-list">${p.challenges.map(c => `<li>${c}</li>`).join('')}</ul>
+        <p style="margin-top:6px;padding-top:14px;border-top:1px solid rgba(255,255,255,.16)"><strong>Solusi:</strong> ${p.solution}</p>
+      </div>
+    </div>
+
+    <div class="form-card" style="margin-bottom:24px">
+      <span class="eyebrow">Dokumentasi Foto Proyek</span>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+        ${p.gallery.map(img => `<div style="border-radius:18px;overflow:hidden;aspect-ratio:16/10"><img src="${img}" alt="${p.title}" style="width:100%;height:100%;object-fit:cover"></div>`).join('')}
+      </div>
+    </div>
+
+    <div class="vm-card vm-card--dark" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px">
+      <div>
+        <h3>Memiliki Proyek Serupa?</h3>
+        <p>Konsultasikan kebutuhan pemancangan dan beton precast Anda langsung bersama tim engineer kami.</p>
+      </div>
+      <a class="btn btn--light" href="index.html#kontak">Mulai Konsultasi →</a>
+    </div>
+  `;
+</script>
+</body>
+</html>

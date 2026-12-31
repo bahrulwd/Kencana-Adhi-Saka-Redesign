@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detail Layanan — CV. Kencana Adhi Saka</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/kencana.css">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+</head>
+<body>
+<header class="hdr is-solid">
+  <div class="wrap hdr__in">
+    <a class="logo" href="index.html">
+      <img src="assets/img/logo-kencana.png" alt="CV. Kencana Adhi Saka">
+      <span class="logo__text"><span class="logo__name">Kencana Adhi Saka</span><span class="logo__sub">Piling &amp; Concrete Product</span></span>
+    </a>
+    <nav class="nav" id="site-nav">
+      <a class="link" href="index.html">Beranda</a>
+      <a class="link is-active" href="index.html#layanan-kami">Layanan</a>
+      <a class="link" href="projects.html">Proyek</a>
+      <a class="link" href="index.html#kontak">Kontak</a>
+    </nav>
+    <div class="hdr__tools">
+      <a class="btn btn--maroon btn--sm" href="index.html#layanan-kami">← Semua Layanan</a>
+    </div>
+  </div>
+</header>
+
+<main style="padding-top:110px">
+  <section class="sec sec--tight">
+    <div class="wrap" id="svc-root"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__base" style="margin-top:0;border-top:0;padding-top:0">
+      <p>© 2026 CV. Kencana Adhi Saka · <a href="index.html" style="text-decoration:underline">Beranda</a> · <a href="projects.html" style="text-decoration:underline">Proyek</a></p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" id="wa-svc" href="https://wa.me/6282233222438" target="_blank" rel="noopener noreferrer">💬 Konsultasi Layanan Ini</a>
+
+<script src="assets/js/data.js"></script>
+<script>
+  const slug = new URLSearchParams(location.search).get('slug') || 'jasa-pemancangan';
+  const s = window.KENCANA_DATA.services.find(x => x.slug === slug) || window.KENCANA_DATA.services[0];
+  const modelMap = {
+    'jasa-pemancangan': { glb: 'assets/3d/hspd-machine.glb', png: 'assets/3d/hspd-machine.png', label: 'Model 3D Unit HSPD' },
+    'produk-beton-precast': { glb: 'assets/3d/box-culvert.glb', png: 'assets/3d/box-culvert.png', label: 'Model 3D Box Culvert Precast' },
+    'konsultasi-teknis': { glb: 'assets/3d/square-pile.glb', png: 'assets/3d/square-pile.png', label: 'Model 3D Square Pile K-500' }
+  };
+  const m3d = modelMap[s.slug] || modelMap['jasa-pemancangan'];
+  document.title = `${s.title} — CV. Kencana Adhi Saka`;
+  document.getElementById('wa-svc').href = `https://wa.me/6282233222438?text=${encodeURIComponent(`Halo CV. Kencana Adhi Saka, saya tertarik dengan layanan ${s.title}.`)}`;
+
+  document.getElementById('svc-root').innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px">
+      ${window.KENCANA_DATA.services.map(x => `<a class="btn btn--sm ${x.slug === s.slug ? 'btn--maroon' : 'btn--line'}" href="service-detail.html?slug=${x.slug}">${x.tab}</a>`).join('')}
+    </div>
+
+    <div class="hero__frame" style="min-height:420px;margin-bottom:34px">
+      <div class="hero__bg"><img src="${s.image}" alt="${s.title}"><div class="hero__shade"></div></div>
+      <div class="hero__top">
+        <div>
+          <span class="hero__badge"><b>LAYANAN UNGGULAN</b> · CV. Kencana Adhi Saka</span>
+          <h1 class="hero__title" style="font-size:clamp(34px,4.8vw,64px)">${s.title}</h1>
+        </div>
+      </div>
+      <div class="hero__bottom">
+        <div class="hero__cutout" style="max-width:640px">
+          <i class="fil fil-tl"></i><i class="fil fil-br"></i>
+          <p class="hero__lede">${s.subtitle}</p>
+          <div class="hero__actions">
+            <a class="btn btn--maroon" href="https://wa.me/6282233222438?text=${encodeURIComponent('Halo, saya ingin konsultasi ' + s.title)}" target="_blank" rel="noopener noreferrer">Konsultasi WhatsApp →</a>
+            <a class="btn btn--line" href="index.html#kontak">Kirim Permintaan</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="intro-grid" style="margin-bottom:44px">
+      <div class="intro-copy">
+        <span class="eyebrow">Tentang Layanan</span>
+        <h2 class="h2" style="font-size:clamp(28px,3.2vw,44px)">Solusi Terukur &amp; Bergaransi.</h2>
+        <p class="lead">${s.description}</p>
+        <p style="color:var(--muted)">${s.longDescription}</p>
+      </div>
+      <div class="tiga-box">
+        <div class="tiga" data-model="${m3d.glb}" data-orbit="-28deg 76deg 108%" data-alt="${m3d.label}">
+          <img src="${m3d.png}" alt="${m3d.label}">
+        </div>
+        <span class="hint-3d">↻ Geser putar ${m3d.label}</span>
+      </div>
+      <div class="vm-card vm-card--dark">
+        <span class="eyebrow" style="background:rgba(255,255,255,.1);color:var(--c2);box-shadow:none">Area Layanan</span>
+        <h3>Jangkauan Proyek</h3>
+        <ul class="vm-list">${s.serviceArea.map(a => `<li>${a}</li>`).join('')}</ul>
+      </div>
+    </div>
+
+    <div class="vm-grid" style="margin-top:0;margin-bottom:44px">
+      <div class="vm-card">
+        <span class="eyebrow">Lingkup Pekerjaan</span>
+        <h3>Jenis Pekerjaan &amp; Produk</h3>
+        <ul class="vm-list">${s.workTypes.map(w => `<li>${w}</li>`).join('')}</ul>
+      </div>
+      <div class="vm-card">
+        <span class="eyebrow">Metode &amp; Keunggulan</span>
+        <h3>Standar Eksekusi Kencana</h3>
+        <ul class="vm-list">${[...s.methods, ...s.advantages].map(m => `<li>${m}</li>`).join('')}</ul>
+      </div>
+    </div>
+
+    <div style="margin-bottom:44px">
+      <h2 class="h2" style="font-size:clamp(26px,3vw,38px);margin-bottom:20px">FAQ Layanan Ini</h2>
+      ${s.faqs.map((f, i) => `
+        <details class="qa" ${i === 0 ? 'open' : ''}>
+          <summary><span>${f.q}</span><span class="ibtn">+</span></summary>
+          <div class="qa__a">${f.a}</div>
+        </details>
+      `).join('')}
+    </div>
+  `;
+  window.initKencanaCommon();
+</script>
+</body>
+</html>

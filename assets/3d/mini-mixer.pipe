@@ -1,0 +1,37 @@
+# CV. Kencana Adhi Saka — 3D Miniature Concrete Mixer Truck (Footer Convoy)
+# 1. Heavy Steel Chassis & Bumper
+_frame = box(1.92, 0.74, 0.14, at=(0, 0, 0.28)) | bevel(all, 0.02, segs=2)
+_bump  = box(0.12, 0.84, 0.18, at=(0.98, 0, 0.26)) | bevel(all, 0.02, segs=2)
+chassis = _frame | add(_bump) | mat("steel", color="#1e2226", metallic=0.80, roughness=0.42, wear=0.35, dirt=0.38)
+
+# 2. 6 Heavy Rubber Tires + Safety Gold Steel Rims
+_t1 = cyl(0.20, 0.14, segs=24) | rot(90, 0, 0)
+_r1 = cyl(0.10, 0.155, segs=20) | rot(90, 0, 0)
+wheels_rubber = _t1 | move(0.62, -0.40, 0.20) | add(_t1 | move(0.62, 0.40, 0.20)) | add(_t1 | move(-0.34, -0.40, 0.20)) | add(_t1 | move(-0.34, 0.40, 0.20)) | add(_t1 | move(-0.74, -0.40, 0.20)) | add(_t1 | move(-0.74, 0.40, 0.20)) | mat("rubber", color="#18191b", roughness=0.76, dirt=0.4)
+wheels_rim = _r1 | move(0.62, -0.40, 0.20) | add(_r1 | move(0.62, 0.40, 0.20)) | add(_r1 | move(-0.34, -0.40, 0.20)) | add(_r1 | move(-0.34, 0.40, 0.20)) | add(_r1 | move(-0.74, -0.40, 0.20)) | add(_r1 | move(-0.74, 0.40, 0.20)) | mat("steel", color="#f2b63d", metallic=0.82, roughness=0.30)
+
+# 3. Truck Cab (Signal Orange + Front & Side Tinted Windows + Roof Beacon)
+_cab = box(0.62, 0.80, 0.68, at=(0.64, 0, 0.68)) | bevel(all, 0.05, segs=3)
+_cut_w = box(0.16, 0.68, 0.28, at=(0.91, 0, 0.78))
+_cut_s = box(0.38, 0.88, 0.26, at=(0.68, 0, 0.78))
+cab = _cab | cut(_cut_w) | cut(_cut_s) | mat("plastic", color="#e8562a", metallic=0.28, roughness=0.30, clearcoat=0.45, wear=0.2)
+windshield = box(0.42, 0.74, 0.24, at=(0.71, 0, 0.78)) | mat("glass", color="#16242f", roughness=0.05, ior=1.52)
+beacon = cyl(0.055, 0.08, at=(0.66, 0, 1.06), segs=20) | mat("plastic", color="#f2b63d", roughness=0.18, clearcoat=0.8)
+
+# 4. Angled Rotating Concrete Mixer Drum (Off-White + Signal Orange Kencana Stripe)
+_drum_mid = cyl(0.38, 0.62, segs=28) | rot(0, 90, 0)
+_drum_f   = cone(0.38, 0.20, 0.34, segs=28) | rot(0, 90, 0) | move(0.48, 0, 0)
+_drum_b   = cone(0.22, 0.38, 0.36, segs=28) | rot(0, 90, 0) | move(-0.49, 0, 0)
+drum_body = _drum_mid | add(_drum_f) | add(_drum_b) | rot(0, -14, 0) | move(-0.34, 0, 0.78) | mat("ceramic", color="#ece9e1", roughness=0.34, wear=0.26, dirt=0.3)
+
+_band = cyl(0.392, 0.16, segs=28) | rot(0, 90, 0) | rot(0, -14, 0) | move(-0.34, 0, 0.78) | mat("plastic", color="#e8562a", metallic=0.25, roughness=0.32, clearcoat=0.4)
+
+# Rear hopper & discharge chute
+hopper = box(0.24, 0.34, 0.38, at=(-0.92, 0, 0.86)) | bevel(all, 0.02, segs=2) | mat("steel", color="#2a2f34", metallic=0.78, roughness=0.44)
+band = _band
+
+world(top="#fff8ee", horizon="#e9dfd2", bottom="#5a4f46", strength=1.15)
+light("area", at=(-2.2, -3.2, 3.2), look=(0, 0, 0.56), power=560, size=2.4, color="#fff4e0")
+light("area", at=(2.8, 2.2, 2.4), look=(0, 0, 0.56), power=340, size=2.2, color="#d8ecff")
+camera((0.45, -3.55, 0.96), (0.0, 0.0, 0.56), fov=28)
+render(size=(640, 480), spp=36, tonemap="agx", transparent=true, ground=false)

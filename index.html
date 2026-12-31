@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kencana® — Pemancangan HSPD &amp; Beton Precast Presisi</title>
+  <meta name="description" content="CV. Kencana Adhi Saka: kontraktor spesialis jasa pemancangan Hydraulic Static Pile Driver (HSPD) minim getaran dan produk beton precast SNI seluruh Pulau Jawa.">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&family=Playwrite+US+Trad:wght@300&display=swap">
+  <link rel="stylesheet" href="assets/css/kencana.css">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+</head>
+<body id="top" class="has-hero3d">
+<canvas class="berkah" aria-hidden="true"></canvas>
+
+<!-- ══════════ HEADER (Loudcloth + Gapura Minimal Editorial Bar) ══════════ -->
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="logo" href="index.html">
+      <img src="assets/img/logo-kencana.png" alt="CV. Kencana Adhi Saka">
+      <span class="logo__name">Kencana<sup>®</sup></span>
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label="Navigasi Utama">
+      <a class="link is-active" href="#top">Beranda</a>
+      <a class="link" href="#tentang">Tentang</a>
+      <a class="link" href="#layanan-kami">Layanan</a>
+      <a class="link" href="#produk-3d">Produk 3D</a>
+      <a class="link" href="projects.html">Proyek</a>
+      <a class="link" href="#faq-kami">FAQ</a>
+      <a class="link" href="#kontak">Kontak</a>
+    </nav>
+
+    <div class="hdr__tools">
+      <button type="button" class="btn btn--sm" data-open-compro>
+        Download Compro
+        <svg class="btn__arr" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2v7M3 6.5L6 9.5l3-3"/></svg>
+      </button>
+      <button class="ibtn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Buka Menu">
+        <svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M4 16h16"/></svg>
+        <svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ══════════ 1. HERO 3D REAL-TIME HSPD PILING SIMULATION (Opsi A — 3 Scroll Babak) ══════════ -->
+  <section id="hero-3d-sec" class="hero3d" aria-label="Simulasi Pemancangan 3D HSPD">
+    <div class="hero3d__stage">
+      <div class="hero3d__bg">
+        <img src="assets/img/hero-hspd.png" alt="Unit Hydraulic Static Pile Driver CV. Kencana Adhi Saka di lokasi proyek" fetchpriority="high">
+      </div>
+      <canvas class="hero3d__canvas" aria-hidden="true"></canvas>
+
+      <!-- Babak 1: Unit HSPD 3D Siap Pancang -->
+      <div class="salam">
+        <div class="salam__top">
+          <span class="salam__sapa">
+            <span class="t-desk">CV. Kencana Adhi Saka · Spesialis HSPD &amp; Precast</span>
+            <span class="t-mob">SNI 8848 · K-500 · Seluruh Pulau Jawa</span>
+          </span>
+          <a class="salam__izin" href="#tentang">Standar Mutu <b>SNI 8848 · K-500</b> · Seluruh Pulau Jawa</a>
+        </div>
+
+        <div class="salam__mid">
+          <h1 class="salam__title">Fondasi <span>Presisi</span><br>Tanpa <span>Getaran.</span></h1>
+          <p class="salam__lead">
+            <span class="t-desk">Gulir ke bawah untuk menyaksikan simulasi 3D unit <strong>Hydraulic Static Pile Driver (HSPD)</strong> kami menekan tiang beton K-500 masuk ke dalam tanah secara senyap dan terukur.</span>
+            <span class="t-mob">Gulir untuk melihat 3D <strong>HSPD</strong> menekan tiang K-500 secara senyap.</span>
+          </p>
+        </div>
+
+        <div class="tombol">
+          <a class="btn btn--emas btn--besar" href="#layanan-kami">
+            Lihat Layanan
+            <svg class="btn__emblem" viewBox="0 0 40 40" aria-hidden="true">
+              <polygon class="btn__hex" points="20,2 35.6,11 35.6,29 20,38 4.4,29 4.4,11"/>
+              <path class="btn__ikon" d="M13 20h14M21 14l6 6-6 6"/>
+            </svg>
+          </a>
+          <a class="btn btn--kaca btn--besar" href="https://wa.me/6282233222438?text=Halo%20CV.%20Kencana%20Adhi%20Saka%2C%20saya%20ingin%20konsultasi%20proyek%20pemancangan." target="_blank" rel="noopener noreferrer">
+            Konsultasi WA
+            <svg class="btn__emblem" viewBox="0 0 40 40" aria-hidden="true">
+              <polygon class="btn__hex" points="20,2 35.6,11 35.6,29 20,38 4.4,29 4.4,11"/>
+              <path class="btn__ikon" d="M27.5 19.5a7.8 7.8 0 0 1-11.4 6.5L12 27.5l1.3-4a7.8 7.8 0 1 1 14.2-4z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <p class="undang" aria-hidden="true"><i></i>Gulir untuk memancang</p>
+      <button type="button" class="audio-pill" id="hero-audio-btn" aria-pressed="false" aria-label="Aktifkan efek suara hidrolik tersinkronisasi" title="Aktifkan efek suara hidrolik tersinkronisasi">
+        <span class="audio-pill__dot" aria-hidden="true"></span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+        <span class="audio-pill__text" id="hero-audio-label">Suara Hidrolik · Mati</span>
+      </button>
+
+      <!-- Babak 2: Live Engineering Telemetry HUD -->
+      <div class="hud-pancang" aria-live="polite">
+        <div class="hud-pancang__top">
+          <span id="hud-stage-label">01 · Posisikan Tiang Square Pile K-500</span>
+          <span class="hud-pancang__pill">Getaran: 0% · Ultra Silent</span>
+        </div>
+        <div class="hud-pancang__grid">
+          <div>
+            <span class="hud-metric__label">Kedalaman Penetrasi Tiang</span>
+            <span class="hud-metric__val" id="hud-depth">0.0 m</span>
+            <div class="hud-track"><span class="hud-fill" id="hud-depth-bar"></span></div>
+          </div>
+          <div>
+            <span class="hud-metric__label">Tekanan Manometer</span>
+            <span class="hud-metric__val" id="hud-pressure">0 Ton</span>
+          </div>
+          <div>
+            <span class="hud-metric__label">Mutu Beton Precast</span>
+            <span class="hud-metric__val" style="color:var(--c3)">K-500 SNI</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Babak 3: Pondasi Terkunci -->
+      <div class="tiba">
+        <span class="salam__sapa">18.0 Meter Terkunci · 120 Ton Daya Dukung</span>
+        <h2>Siap menopang <span>struktur Anda.</span></h2>
+        <p>Jelajahi katalog 3D produk beton precast SNI kami dan rekam jejak proyek rumah sakit, kampus, pabrik, hingga infrastruktur nasional.</p>
+        <div class="tombol">
+          <a class="btn btn--emas btn--besar" href="#produk-3d">
+            Inspeksi Produk 3D
+            <svg class="btn__emblem" viewBox="0 0 40 40" aria-hidden="true">
+              <polygon class="btn__hex" points="20,2 35.6,11 35.6,29 20,38 4.4,29 4.4,11"/>
+              <path class="btn__ikon" d="M13 20h14M21 14l6 6-6 6"/>
+            </svg>
+          </a>
+          <a class="btn btn--kaca btn--besar" href="projects.html">
+            Portofolio Proyek
+            <svg class="btn__emblem" viewBox="0 0 40 40" aria-hidden="true">
+              <polygon class="btn__hex" points="20,2 35.6,11 35.6,29 20,38 4.4,29 4.4,11"/>
+              <path class="btn__ikon" d="M13 20h14M21 14l6 6-6 6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 2. EDITORIAL STATEMENT + GAPURA BENTO METRICS ══════════ -->
+  <section id="tentang" class="sec">
+    <div class="wrap intro-bento">
+      <div class="voice-block" data-reveal>
+        <span class="eyebrow">Tentang Kencana</span>
+        <p class="voice__quote" data-words>
+          <span class="t-desk">“Fondasi yang kuat tidak perlu merusak bangunan di sekitarnya. Kami memancang dengan tekanan hidrolik statis yang senyap, terukur, dan terdokumentasi.”</span>
+          <span class="t-mob">“Fondasi kokoh tanpa merusak bangunan sekitar — senyap, terukur, dan terdokumentasi.”</span>
+        </p>
+        <p class="lead">
+          <span class="t-desk"><strong>CV. Kencana Adhi Saka</strong> melayani jasa pemancangan <span class="stabilo" data-mark>HSPD Ultra Silent</span> serta pengadaan beton precast SNI (Square Pile, Sheet Pile, Box Culvert, U-Ditch) untuk developer, kontraktor utama, dan proyek pemerintah.</span>
+          <span class="t-mob">Spesialis pemancangan <span class="stabilo">HSPD Ultra Silent</span> &amp; beton precast SNI untuk gedung, pabrik, hingga infrastruktur.</span>
+        </p>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:6px">
+          <span class="sign" data-mark>Kencana Adhi Saka</span>
+          <button type="button" class="btn btn--line btn--sm" data-open-compro>Unduh Company Profile →</button>
+        </div>
+      </div>
+
+      <!-- Gapura® Bali Inspired Bento Grid (SVG Ring Gauge + Animated Bar Chart) -->
+      <div class="bento" data-reveal="stagger">
+        <div class="tile tile--dark">
+          <span class="tile__label">Reduksi Getaran HSPD</span>
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 100 100">
+              <circle class="ring-bg" cx="50" cy="50" r="45"/>
+              <circle class="ring-fg" cx="50" cy="50" r="45"/>
+            </svg>
+            <span class="ring-num">90%</span>
+          </div>
+          <p style="font-size:14px;color:rgba(255,255,255,.74)">Aman untuk proyek dekat rumah sakit, kampus, dan area padat perkotaan.</p>
+        </div>
+
+        <div class="tile">
+          <span class="tile__label">Efisiensi Waktu Precast</span>
+          <ul class="mini-bars" aria-label="Perbandingan kecepatan konstruksi">
+            <li><div class="mini-bar" style="height:34%"></div><span>Cor</span></li>
+            <li><div class="mini-bar" style="height:62%"></div><span>Drop</span></li>
+            <li><div class="mini-bar" style="height:96%"></div><span>HSPD</span></li>
+          </ul>
+          <p style="font-size:14px;color:var(--muted)"><strong style="color:var(--ink)">70% lebih cepat</strong> dibanding metode cor konvensional.</p>
+        </div>
+
+        <div class="tile tile--orange tile--span" style="flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center">
+          <div>
+            <span class="tile__label" style="color:#fff">Cakupan Operasional</span>
+            <h3 style="font-size:clamp(24px,2.5vw,34px);letter-spacing:-.035em;margin-top:4px">Seluruh Pulau Jawa</h3>
+          </div>
+          <div style="display:flex;gap:28px">
+            <div><strong style="font-family:var(--display);font-size:36px;line-height:1">K-500</strong><span style="display:block;font-size:13px;opacity:.88">Mutu Beton SNI</span></div>
+            <div><strong style="font-family:var(--display);font-size:36px;line-height:1">50m</strong><span style="display:block;font-size:13px;opacity:.88">Kedalaman Maks.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 3. COLOUR-BLOCKED STICKY STACKING FOLDERS (Loudcloth + Titian Safa) ══════════ -->
+  <section id="layanan-kami" class="sec sec--tight">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">4 Pilar Layanan</span>
+          <h2 class="h2" data-split style="margin-top:14px">Satu mitra untuk seluruh fondasi.</h2>
+        </div>
+        <div class="sec-head__side" data-reveal>
+          <p class="lead">Dari survei tanah, pengadaan beton precast SNI, hingga eksekusi pemancangan senyap dengan dokumentasi lengkap.</p>
+          <a class="link" href="service-detail.html?slug=jasa-pemancangan">Buka halaman detail layanan →</a>
+        </div>
+      </div>
+
+      <p class="swipe-hint" aria-hidden="true">← Geser untuk lihat 4 layanan →</p>
+      <div class="folders" data-folders>
+        <article class="folder tone-1">
+          <div class="folder__in">
+            <h3 class="folder__tab">01 · Jasa Pemancangan HSPD</h3>
+            <div class="folder__body">
+              <figure class="folder__photo"><img src="assets/img/hspd-proyek-gedung.jpg" alt="Jasa Pemancangan HSPD" loading="lazy"></figure>
+              <div class="folder__cut">
+                <i class="fil fil-tl"></i><i class="fil fil-br"></i>
+                <p class="folder__lead">Pemancangan hidrolik statis bebas getaran untuk gedung, RS, dan kawasan industri.</p>
+                <dl class="folder__specs">
+                  <div><dt>Metode</dt><dd>HSPD Ultra Silent</dd></div>
+                  <div><dt>Getaran</dt><dd>-90% Reduksi</dd></div>
+                  <div><dt>Kedalaman</dt><dd>s/d 50 Meter</dd></div>
+                </dl>
+                <a class="btn" href="service-detail.html?slug=jasa-pemancangan">Detail Pemancangan <svg class="btn__arr" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="folder tone-2">
+          <div class="folder__in">
+            <h3 class="folder__tab">02 · Square Pile &amp; Sheet Pile</h3>
+            <div class="folder__body">
+              <figure class="folder__photo"><img src="assets/img/precast-square-sheet.jpg" alt="Square Pile dan Sheet Pile" loading="lazy"></figure>
+              <div class="folder__cut">
+                <i class="fil fil-tl"></i><i class="fil fil-br"></i>
+                <p class="folder__lead">Tiang pancang persegi K-500 &amp; dinding penahan tanah CCSP interlocking standar SNI.</p>
+                <dl class="folder__specs">
+                  <div><dt>Dimensi</dt><dd>20×20 – 50×50 cm</dd></div>
+                  <div><dt>Mutu</dt><dd>SNI 8848 / K-500</dd></div>
+                  <div><dt>Pengiriman</dt><dd>Armada Flatbed</dd></div>
+                </dl>
+                <a class="btn" href="service-detail.html?slug=produk-beton-precast">Detail Produk Beton <svg class="btn__arr" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="folder tone-3">
+          <div class="folder__in">
+            <h3 class="folder__tab">03 · Box Culvert &amp; U-Ditch</h3>
+            <div class="folder__body">
+              <figure class="folder__photo"><img src="assets/img/precast-box-culvert.png" alt="Box Culvert dan U-Ditch Precast" loading="lazy"></figure>
+              <div class="folder__cut">
+                <i class="fil fil-tl"></i><i class="fil fil-br"></i>
+                <p class="folder__lead">Saluran drainase &amp; gorong-gorong heavy-duty siap pasang untuk jalan dan kawasan industri.</p>
+                <dl class="folder__specs">
+                  <div><dt>Presisi Joint</dt><dd>Socket / Spigot</dd></div>
+                  <div><dt>Beban</dt><dd>Heavy Duty</dd></div>
+                  <div><dt>Waktu Pasang</dt><dd>70% Lebih Cepat</dd></div>
+                </dl>
+                <a class="btn" href="#produk-3d">Inspeksi 3D Produk <svg class="btn__arr" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="folder tone-4">
+          <div class="folder__in">
+            <h3 class="folder__tab">04 · Konsultasi &amp; Soil Test</h3>
+            <div class="folder__body">
+              <figure class="folder__photo"><img src="assets/img/soil-boring-spt.png" alt="Soil Boring SPT & Konsultasi Teknis" loading="lazy"></figure>
+              <div class="folder__cut">
+                <i class="fil fil-tl"></i><i class="fil fil-br"></i>
+                <p class="folder__lead">Analisis tanah (Soil Boring / SPT) &amp; value engineering agar fondasi aman tanpa over-design.</p>
+                <dl class="folder__specs">
+                  <div><dt>Efisiensi RAB</dt><dd>Hemat s/d 30%</dd></div>
+                  <div><dt>Konsultasi</dt><dd>Gratis Awal</dd></div>
+                  <div><dt>Compliance</dt><dd>Audit &amp; PBG</dd></div>
+                </dl>
+                <a class="btn" href="service-detail.html?slug=konsultasi-teknis">Detail Konsultasi <svg class="btn__arr" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 4. DARK 3D INTERACTIVE PRECAST STAGE (Titian Safa .panggung + [data-kilau]) ══════════ -->
+  <section id="produk-3d" class="stage-panel" data-kilau aria-label="Katalog 3D Produk Beton Precast">
+    <div class="blueprint-bg" aria-hidden="true"><i></i></div>
+    <div class="wrap stage-grid">
+      <div style="display:grid;gap:22px;justify-items:start">
+        <span class="eyebrow" style="background:rgba(255,255,255,.08);color:var(--c3);box-shadow:none">Katalog Interaktif 3D</span>
+        <h2 class="h2" id="stage-title" style="color:#fff">Square Pile Beton K-500</h2>
+        <p id="stage-desc" style="color:rgba(255,255,255,.78);font-size:16px;max-width:34em">Tiang pancang persegi ekonomis &amp; presisi untuk fondasi komersial, industri, dan infrastruktur.</p>
+
+        <div class="stage-tabs" role="group" aria-label="Pilih Produk 3D">
+          <button type="button" data-prod="square-pile" aria-pressed="true">Square Pile</button>
+          <button type="button" data-prod="box-culvert" aria-pressed="false">Box Culvert</button>
+          <button type="button" data-prod="sheet-pile" aria-pressed="false">Sheet Pile</button>
+          <button type="button" data-prod="u-ditch" aria-pressed="false">U-Ditch</button>
+        </div>
+
+        <div class="bars" id="stage-bars" style="width:100%"></div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px">
+          <a class="btn btn--emas btn--besar" href="service-detail.html?slug=produk-beton-precast">
+            Spesifikasi Lengkap
+            <svg class="btn__emblem" viewBox="0 0 40 40" aria-hidden="true">
+              <polygon class="btn__hex" points="20,2 35.6,11 35.6,29 20,38 4.4,29 4.4,11"/>
+              <path class="btn__ikon" d="M13 20h14M21 14l6 6-6 6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="panggung" id="stage-3d">
+        <div class="panggung__slot is-active" data-slot="square-pile"><div class="tiga-box" style="height:100%"><div class="tiga" data-model="assets/3d/square-pile.glb" data-orbit="-28deg 78deg 105%" data-putar="55"><img src="assets/3d/square-pile.png" alt="Square Pile 3D"></div><span class="hint-3d">↻ Geser putar 3D</span></div></div>
+        <div class="panggung__slot" data-slot="box-culvert"><div class="tiga-box" style="height:100%"><div class="tiga" data-model="assets/3d/box-culvert.glb" data-orbit="-32deg 76deg 108%" data-putar="55"><img src="assets/3d/box-culvert.png" alt="Box Culvert 3D"></div><span class="hint-3d">↻ Geser putar 3D</span></div></div>
+        <div class="panggung__slot" data-slot="sheet-pile"><div class="tiga-box" style="height:100%"><div class="tiga" data-model="assets/3d/sheet-pile.glb" data-orbit="-24deg 80deg 108%" data-putar="55"><img src="assets/3d/sheet-pile.png" alt="Sheet Pile 3D"></div><span class="hint-3d">↻ Geser putar 3D</span></div></div>
+        <div class="panggung__slot" data-slot="u-ditch"><div class="tiga-box" style="height:100%"><div class="tiga" data-model="assets/3d/u-ditch.glb" data-orbit="-30deg 74deg 108%" data-putar="55"><img src="assets/3d/u-ditch.png" alt="U-Ditch 3D"></div><span class="hint-3d">↻ Geser putar 3D</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 5. ARCHED 5-CARD RISING PLATES (Loudcloth + Titian Safa) ══════════ -->
+  <section id="alur-kerja" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Alur Kerja Sama</span>
+          <h2 class="h2" data-split style="margin-top:14px">5 langkah jelas tanpa biaya tersembunyi.</h2>
+        </div>
+        <div class="sec-head__side" data-reveal>
+          <p class="lead">Klik setiap kartu untuk membuka detail langkah kerja dan dokumen teknis yang Anda terima.</p>
+        </div>
+      </div>
+
+      <ul class="plates" data-plates>
+        <li class="plate t1"><div class="plate__card" data-plate><img src="assets/img/konsultasi-lapangan.png" alt="Konsultasi" loading="lazy"><div class="plate__wash"></div><div class="plate__detail"><strong>01 · Konsultasi &amp; Data Proyek</strong><p>Diskusikan gambar struktur, beban bangunan, atau target jadwal via WhatsApp secara gratis.</p></div><button type="button" class="plate__cap" aria-expanded="false"><span><span class="plate__num">01</span><span class="plate__name">Konsultasi</span></span><span class="ibtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></button></div></li>
+        <li class="plate t2"><div class="plate__card" data-plate><img src="assets/img/soil-boring-spt.png" alt="Survei & SPT" loading="lazy"><div class="plate__wash"></div><div class="plate__detail"><strong>02 · Survei &amp; Soil Test</strong><p>Pengecekan akses mobilisasi truk/HSPD serta evaluasi data SPT untuk menentukan kedalaman optimal.</p></div><button type="button" class="plate__cap" aria-expanded="false"><span><span class="plate__num">02</span><span class="plate__name">Survei SPT</span></span><span class="ibtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></button></div></li>
+        <li class="plate t3"><div class="plate__card" data-plate><img src="assets/img/hspd-mobilisasi.jpg" alt="Penawaran" loading="lazy"><div class="plate__wash"></div><div class="plate__detail"><strong>03 · RAB &amp; Mobilisasi</strong><p>Penawaran transparan per meter/paket, diikuti pengiriman armada HSPD &amp; tiang beton tepat waktu.</p></div><button type="button" class="plate__cap" aria-expanded="false"><span><span class="plate__num">03</span><span class="plate__name">Mobilisasi</span></span><span class="ibtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></button></div></li>
+        <li class="plate t4"><div class="plate__card" data-plate><img src="assets/img/hspd-boom-vertical.jpg" alt="Eksekusi" loading="lazy"><div class="plate__wash"></div><div class="plate__detail"><strong>04 · Eksekusi HSPD</strong><p>Pemancangan presisi dengan monitoring manometer real-time dan pengelasan sambungan tiang.</p></div><button type="button" class="plate__cap" aria-expanded="false"><span><span class="plate__num">04</span><span class="plate__name">Eksekusi</span></span><span class="ibtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></button></div></li>
+        <li class="plate t5"><div class="plate__card" data-plate><img src="assets/img/gallery-8.jpg" alt="QA Handover" loading="lazy"><div class="plate__wash"></div><div class="plate__detail"><strong>05 · QA &amp; Handover</strong><p>Serah terima lengkap beserta laporan Pile Driving Record untuk keperluan audit konsultan.</p></div><button type="button" class="plate__cap" aria-expanded="false"><span><span class="plate__num">05</span><span class="plate__name">Handover</span></span><span class="ibtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></button></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════ 6. REFERENSI PROYEK (Notched Architectural Cards + Live Filter) ══════════ -->
+  <section id="referensi-proyek" class="sec sec--tight">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Rekam Jejak Proyek</span>
+          <h2 class="h2" data-split style="margin-top:14px">Proyek strategis di seluruh Jawa.</h2>
+        </div>
+        <div class="sec-head__side" data-reveal>
+          <p class="lead">Dipercaya mengerjakan fondasi rumah sakit, kampus, pabrik manufaktur, fasilitas gas, hingga gedung pemerintahan.</p>
+          <a class="btn" href="projects.html">Lihat Semua Proyek (9) <svg class="btn__arr" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+        </div>
+      </div>
+
+      <div class="proj-filters" id="home-proj-filters">
+        <button type="button" class="btn btn--sm btn--maroon" data-sec="semua">Semua Sektor</button>
+        <button type="button" class="btn btn--sm btn--line" data-sec="komersial">Komersial &amp; Kampus</button>
+        <button type="button" class="btn btn--sm btn--line" data-sec="pemerintahan">Pemerintahan &amp; RS</button>
+        <button type="button" class="btn btn--sm btn--line" data-sec="industri">Industri &amp; Pabrik</button>
+        <button type="button" class="btn btn--sm btn--line" data-sec="infrastruktur">Infrastruktur</button>
+      </div>
+
+      <p class="swipe-hint" aria-hidden="true">← Geser untuk lihat proyek lainnya →</p>
+      <div class="proj-grid" id="home-projects-grid"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 7. LOOKBOOK MASONRY + HORIZONTAL SCROLL TIMELINE + 12 PARTNER MARQUEE ══════════ -->
+  <section id="galeri" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Dokumentasi Lapangan</span>
+          <h2 class="h2" data-split style="margin-top:14px">Kinerja nyata di lapangan.</h2>
+        </div>
+        <div class="sec-head__side" data-reveal>
+          <p class="lead">Standar K3, dokumentasi titik pancang, dan armada HSPD milik sendiri yang siap mobilisasi cepat.</p>
+        </div>
+      </div>
+
+      <div class="masonry">
+        <div class="masonry__col">
+          <figure class="shot shot--p"><div class="shot__img" data-open><img src="assets/img/gallery-10.jpg" alt="Unit HSPD saat senja" loading="lazy"></div><figcaption><span>Unit HSPD Adhi Saka</span><span>Armada Sendiri</span></figcaption></figure>
+          <figure class="shot shot--l"><div class="shot__img" data-open><img src="assets/img/gallery-6.jpg" alt="Pengelasan tiang pancang" loading="lazy"></div><figcaption><span>Splicing &amp; Welding</span><span>Sambungan Presisi</span></figcaption></figure>
+        </div>
+        <div class="masonry__col masonry__col--b">
+          <div class="petak" data-reveal><b>K-500</b><span>Mutu beton precast standar SNI 8848 dengan uji tekan terverifikasi di setiap batch.</span></div>
+          <figure class="shot shot--l"><div class="shot__img" data-open><img src="assets/img/gallery-2.jpg" alt="Pemancangan HSPD dekat gedung kaca" loading="lazy"></div><figcaption><span>Urban Ultra Silent</span><span>Nol Gangguan</span></figcaption></figure>
+          <figure class="shot shot--l"><div class="shot__img" data-open><img src="assets/img/precast-u-ditch.png" alt="Instalasi U-Ditch Precast" loading="lazy"></div><figcaption><span>U-Ditch Precast</span><span>Drainase Perkotaan</span></figcaption></figure>
+        </div>
+        <div class="masonry__col masonry__col--c">
+          <figure class="shot shot--l"><div class="shot__img" data-open><img src="assets/img/gallery-8.jpg" alt="Engineer Kencana mencatat Pile Driving Record" loading="lazy"></div><figcaption><span>Pile Driving Record</span><span>Audit &amp; QA</span></figcaption></figure>
+          <div class="petak petak--slate" data-reveal><b>12+</b><span>Mitra kontraktor utama, pengembang properti, dan instansi strategis di seluruh Pulau Jawa.</span></div>
+          <figure class="shot shot--l"><div class="shot__img" data-open><img src="assets/img/gallery-13.jpg" alt="Dual unit HSPD" loading="lazy"></div><figcaption><span>Dual Unit HSPD</span><span>Percepatan Proyek</span></figcaption></figure>
+        </div>
+      </div>
+
+      <!-- Horizontal Scroll-Progress Quality Standards + Rolling 3D Compactor -->
+      <div style="margin-top:clamp(64px,7vw,108px)">
+        <ol class="steps" data-steps>
+          <img class="alat-jalan" src="assets/3d/mini-roller.png" alt="" aria-hidden="true" loading="lazy">
+          <li class="step"><span class="step__dot"></span><span class="step__num">STANDAR 01</span><h3 class="step__title">Soil Boring &amp; SPT</h3><p class="step__text">Setiap desain kedalaman mengacu pada data aktual lapisan tanah keras.</p></li>
+          <li class="step"><span class="step__dot"></span><span class="step__num">STANDAR 02</span><h3 class="step__title">Precast K-500 SNI</h3><p class="step__text">Beton prategang berkualitas pabrik dengan toleransi dimensi milimeter.</p></li>
+          <li class="step"><span class="step__dot"></span><span class="step__num">STANDAR 03</span><h3 class="step__title">Manometer Real-Time</h3><p class="step__text">Daya dukung setiap tiang langsung terbaca saat tekanan hidrolik bekerja.</p></li>
+          <li class="step"><span class="step__dot"></span><span class="step__num">STANDAR 04</span><h3 class="step__title">Pile Driving Record</h3><p class="step__text">Laporan tertulis per titik pancang siap untuk audit konsultan &amp; PBG.</p></li>
+        </ol>
+      </div>
+
+      <!-- 12 Partner Logo GSAP Marquee -->
+      <div class="partners-wrap" data-marquee aria-label="Klien dan Mitra Kami">
+        <div class="partners-track" id="partners-track"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 8. FAQ & KONTAK ══════════ -->
+  <section id="faq-kami" class="sec sec--tight">
+    <div class="wrap faq-grid">
+      <div class="faq-side" data-reveal>
+        <span class="eyebrow">FAQ &amp; Bantuan</span>
+        <h2 class="h2" data-split>Yang paling sering ditanyakan.</h2>
+        <p class="lead">Semua informasi teknis seputar HSPD, produk precast, jangkauan area, dan alur kerja sama.</p>
+        <a class="btn btn--emas btn--besar" href="https://wa.me/6282233222438?text=Halo%20Kencana%20Adhi%20Saka%2C%20saya%20punya%20pertanyaan%20teknis." target="_blank" rel="noopener noreferrer">
+          Chat Engineer WA
+          <svg class="btn__emblem" viewBox="0 0 40 40" aria-hidden="true">
+            <polygon class="btn__hex" points="20,2 35.6,11 35.6,29 20,38 4.4,29 4.4,11"/>
+            <path class="btn__ikon" d="M27.5 19.5a7.8 7.8 0 0 1-11.4 6.5L12 27.5l1.3-4a7.8 7.8 0 1 1 14.2-4z"/>
+          </svg>
+        </a>
+        <!-- Interactive 3D Miniature Excavator Companion (Click for Engineering Tips!) -->
+        <div class="alat-kotak">
+          <button type="button" class="alat--tanya" id="faq-mascot" aria-label="Klik alat 3D untuk tips teknis Kencana">
+            <img src="assets/3d/mini-excavator.png" alt="Miniatur 3D Excavator Kencana" loading="lazy">
+          </button>
+          <p class="alat__kata" id="faq-bubble">Tanya dulu saja — konsultasi awal &amp; cek soil test gratis!</p>
+        </div>
+      </div>
+      <div id="faq-list" data-rules></div>
+    </div>
+  </section>
+
+  <section id="kontak" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Konsultasi &amp; Penawaran</span>
+          <h2 class="h2" data-split style="margin-top:14px">Diskusikan proyek Anda hari ini.</h2>
+        </div>
+        <div class="sec-head__side" data-reveal>
+          <p class="lead">Isi detail singkat di bawah ini — tim kami merespons penawaran &amp; estimasi teknis maksimal dalam 24 jam.</p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <form class="form-card" id="contact-form" data-reveal>
+          <span class="intip" aria-hidden="true"><img src="assets/3d/mini-excavator.png" alt="" loading="lazy"></span>
+          <div class="form-row">
+            <div class="field"><label for="c-name">Nama Lengkap *</label><input id="c-name" type="text" required placeholder="Nama lengkap Anda"></div>
+            <div class="field"><label for="c-company">Perusahaan *</label><input id="c-company" type="text" required placeholder="Contoh: PT. Maju Jaya Konstruksi"></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="c-type">Jenis Proyek *</label><select id="c-type" required><option value="">Pilih jenis proyek</option><option>Gedung Komersial / RS / Kampus</option><option>Infrastruktur &amp; Jalan</option><option>Pabrik &amp; Kawasan Industri</option><option>Perumahan &amp; Ruko</option></select></div>
+            <div class="field"><label for="c-product">Layanan / Produk *</label><select id="c-product" required><option value="">Pilih layanan / produk</option><option>Jasa Pemancangan HSPD</option><option>Square Pile K-500</option><option>Sheet Pile (CCSP)</option><option>Box Culvert</option><option>U-Ditch &amp; Cover</option><option>Konsultasi Teknis</option></select></div>
+          </div>
+          <div class="field"><label for="c-wa">Nomor WhatsApp *</label><input id="c-wa" type="tel" required placeholder="081234567890"></div>
+          <div class="field"><label for="c-msg">Detail Proyek</label><textarea id="c-msg" rows="4" placeholder="Lokasi proyek, estimasi jumlah titik/volume, atau jadwal mulai..."></textarea></div>
+          <button type="submit" class="btn btn--emas btn--besar" style="width:100%;justify-content:space-between">
+            Kirim Permintaan Penawaran
+            <svg class="btn__emblem" viewBox="0 0 40 40" aria-hidden="true">
+              <polygon class="btn__hex" points="20,2 35.6,11 35.6,29 20,38 4.4,29 4.4,11"/>
+              <path class="btn__ikon" d="M13 20h14M21 14l6 6-6 6"/>
+            </svg>
+          </button>
+          <p id="contact-status" style="font-size:13.5px;font-weight:600;color:var(--c1);text-align:center;min-height:20px"></p>
+        </form>
+
+        <div class="contact-visual" data-open>
+          <img src="assets/img/hspd-ultra-silent.jpg" alt="Kantor & Operasional CV. Kencana Adhi Saka" loading="lazy">
+          <div class="contact-visual__info">
+            <span class="eyebrow" style="background:rgba(255,255,255,.12);color:var(--c3);box-shadow:none">Kantor &amp; Operasional</span>
+            <h3>CV. Kencana Adhi Saka</h3>
+            <div class="contact-visual__meta">
+              <div><strong>Telepon / WA:</strong> <a href="tel:+6282233222438" style="text-decoration:underline">+62 822-3322-2438</a></div>
+              <div><strong>Email:</strong> <a href="mailto:kencanaadhisaka@gmail.com" style="text-decoration:underline">kencanaadhisaka@gmail.com</a></div>
+              <div><strong>Lokasi:</strong> Sukoharjo, Surakarta (Solo), Jawa Tengah</div>
+              <div><strong>Area Layanan:</strong> Seluruh Pulau Jawa</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ══════════ GIANT WORDMARK FOOTER (Gapura + Titian Safa DNA + Interactive Blueprint Pattern) ══════════ -->
+<footer class="foot" data-kilau>
+  <div class="blueprint-bg" aria-hidden="true"><i></i></div>
+  <div class="wrap" style="position:relative;z-index:2">
+    <div class="foot__top">
+      <div>
+        <span class="eyebrow" style="background:rgba(255,255,255,.08);color:var(--c3);box-shadow:none">Piling &amp; Concrete Product</span>
+        <h2 class="foot__title">Bangun pondasi kokoh untuk proyek Anda berikutnya.</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:12px">
+          <a class="btn btn--emas btn--besar" href="#kontak">
+            Mulai Konsultasi
+            <svg class="btn__emblem" viewBox="0 0 40 40" aria-hidden="true">
+              <polygon class="btn__hex" points="20,2 35.6,11 35.6,29 20,38 4.4,29 4.4,11"/>
+              <path class="btn__ikon" d="M13 20h14M21 14l6 6-6 6"/>
+            </svg>
+          </a>
+          <button type="button" class="btn btn--kaca btn--besar" data-open-compro>Company Profile PDF</button>
+        </div>
+      </div>
+
+      <div class="foot__cols">
+        <div>
+          <h3>Layanan</h3>
+          <ul>
+            <li><a href="service-detail.html?slug=jasa-pemancangan">Jasa Pemancangan HSPD</a></li>
+            <li><a href="service-detail.html?slug=produk-beton-precast">Produk Beton Precast</a></li>
+            <li><a href="service-detail.html?slug=konsultasi-teknis">Konsultasi Teknis</a></li>
+            <li><a href="#produk-3d">Katalog 3D Precast</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Perusahaan</h3>
+          <ul>
+            <li><a href="#tentang">Tentang &amp; Keunggulan</a></li>
+            <li><a href="projects.html">Semua Referensi Proyek</a></li>
+            <li><a href="#kontak">Hubungi Kami</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Kontak</h3>
+          <ul>
+            <li><a href="tel:+6282233222438">+62 822-3322-2438</a></li>
+            <li><a href="mailto:kencanaadhisaka@gmail.com">kencanaadhisaka@gmail.com</a></li>
+            <li><a href="https://maps.google.com/?q=Sukoharjo,Central+Java,Indonesia" target="_blank" rel="noopener noreferrer">Sukoharjo, Solo, Jateng</a></li>
+            <li><a href="#faq-kami">Pertanyaan Umum</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot__mark" data-wordmark aria-hidden="true">KENCANA®</div>
+
+    <div class="foot__base">
+      <p>© 2026 CV. Kencana Adhi Saka. Seluruh hak cipta dilindungi.</p>
+      <div class="foot__social">
+        <a href="https://instagram.com/kencanaadhisaka" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://youtube.com/@kencanaadhisaka" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://linkedin.com/company/kencanaadhisaka" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/6282233222438?text=Halo%20CV.%20Kencana%20Adhi%20Saka%2C%20saya%20ingin%20konsultasi%20proyek." target="_blank" rel="noopener noreferrer">💬 Konsultasi WhatsApp</a>
+
+<div class="modal-backdrop" id="compro-modal" role="dialog" aria-modal="true" aria-labelledby="compro-title">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="compro-title">Unduh Company Profile</h3><button type="button" class="ibtn" data-close-compro aria-label="Tutup">✕</button></div>
+    <p style="font-size:14px;color:var(--muted)">Lengkapi data singkat untuk mengunduh <strong>Company-Profile-Kencana-Adhi-Saka.pdf</strong>.</p>
+    <form style="display:grid;gap:12px">
+      <div class="field"><label for="m-name">Nama Lengkap *</label><input id="m-name" type="text" required placeholder="Nama lengkap Anda"></div>
+      <div class="field"><label for="m-comp">Perusahaan *</label><input id="m-comp" type="text" required placeholder="PT. Maju Jaya Konstruksi"></div>
+      <div class="field"><label for="m-wa">WhatsApp / Email *</label><input id="m-wa" type="text" required placeholder="081234567890"></div>
+      <button type="submit" class="btn btn--emas btn--besar" style="width:100%;justify-content:space-between">Kirim &amp; Unduh PDF <svg class="btn__emblem" viewBox="0 0 40 40"><polygon class="btn__hex" points="20,2 35.6,11 35.6,29 20,38 4.4,29 4.4,11"/><path class="btn__ikon" d="M13 20h14M21 14l6 6-6 6"/></svg></button>
+    </form>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/motion.js"></script>
+<script src="assets/js/berkah.js"></script>
+<script type="module" src="assets/js/hero3d.js"></script>
+<script>
+  // Render Notched Architectural Project Cards + Live Filter
+  const projGrid = document.getElementById('home-projects-grid');
+  function renderHomeProjects(sector = 'semua') {
+    const list = window.KENCANA_DATA.projects.filter(p => sector === 'semua' || p.sector === sector).slice(0, 6);
+    projGrid.innerHTML = list.map(p => `
+      <a class="pcard" href="project-detail.html?id=${p.id}">
+        <div class="pcard__img">
+          <img src="${p.image}" alt="${p.title}" loading="lazy">
+          <span class="pcard__tag">${p.year} · ${p.status}</span>
+          <span class="pcard__cut"><i class="fil fil-tl"></i><i class="fil fil-br"></i>📍 ${p.location}</span>
+        </div>
+        <div class="pcard__body">
+          <h3 class="pcard__title">${p.title}</h3>
+          <div class="pcard__client">${p.client}</div>
+          <p class="pcard__desc">${p.description}</p>
+          <div class="pcard__chips">${p.technologies.slice(0, 2).map(t => `<span class="pcard__chip">${t}</span>`).join('')}</div>
+          <div class="pcard__foot"><span>Lihat Studi Kasus</span><span>→</span></div>
+        </div>
+      </a>
+    `).join('');
+  }
+  renderHomeProjects('semua');
+
+  document.querySelectorAll('#home-proj-filters button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#home-proj-filters button').forEach(b => {
+        b.classList.toggle('btn--maroon', b === btn);
+        b.classList.toggle('btn--line', b !== btn);
+      });
+      renderHomeProjects(btn.dataset.sec);
+    });
+  });
+
+  // 12 Partner Logos
+  const partnerTrack = document.getElementById('partners-track');
+  for (let n = 1; n <= 12; n++) {
+    partnerTrack.insertAdjacentHTML('beforeend', `<div class="partner-item"><img src="assets/partners/partner${n}.png" alt="Mitra Kencana ${n}" loading="lazy"></div>`);
+  }
+
+  // 8 FAQs
+  const faqList = document.getElementById('faq-list');
+  window.KENCANA_DATA.faqs.forEach((f, idx) => {
+    faqList.insertAdjacentHTML('beforeend', `
+      <details class="qa" ${idx === 0 ? 'open' : ''}>
+        <summary><span>${f.q}</span><span class="ibtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <div class="qa__a">${f.a}</div>
+      </details>
+    `);
+  });
+
+  // 3D Product Stage Switcher
+  const stageTitle = document.getElementById('stage-title');
+  const stageDesc = document.getElementById('stage-desc');
+  const stageBars = document.getElementById('stage-bars');
+  const renderBars = key => {
+    const item = window.KENCANA_DATA.products3d[key];
+    stageTitle.textContent = item.title;
+    stageDesc.textContent = item.subtitle;
+    stageBars.innerHTML = item.bars.map(b => `
+      <div class="bar"><div class="bar__head"><span class="bar__label">${b.label}</span><span class="bar__val">${b.val}</span></div><div class="bar__track"><span class="bar__fill" style="width:${b.pct}%"></span></div></div>
+    `).join('');
+  };
+  renderBars('square-pile');
+
+  document.querySelectorAll('.stage-tabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.prod;
+      document.querySelectorAll('.stage-tabs button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      document.querySelectorAll('.panggung__slot').forEach(s => {
+        const active = s.dataset.slot === key;
+        s.classList.toggle('is-active', active);
+        if (active && window.kencanaMount3D) {
+          const t = s.querySelector('.tiga[data-model]');
+          if (t) window.kencanaMount3D(t);
+        }
+      });
+      renderBars(key);
+    });
+  });
+
+  // Interactive Arched Plates
+  document.querySelectorAll('[data-plate]').forEach(card => {
+    card.addEventListener('click', () => {
+      const li = card.closest('.plate');
+      const isOpen = li.classList.toggle('is-open');
+      card.querySelector('.plate__cap').setAttribute('aria-expanded', String(isOpen));
+    });
+  });
+
+  // Contact Form
+  document.getElementById('contact-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('c-name').value.trim();
+    const prod = document.getElementById('c-product').value;
+    document.getElementById('contact-status').textContent = `Terima kasih ${name}! Permintaan penawaran ${prod} Anda telah tercatat. Tim kami segera menghubungi via WhatsApp.`;
+    e.target.reset();
+  });
+
+  window.initKencanaCommon();
+</script>
+</body>
+</html>

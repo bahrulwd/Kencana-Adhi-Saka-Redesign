@@ -1,0 +1,28 @@
+# CV. Kencana Adhi Saka — Photorealistic 3D Precast Box Culvert
+# Weathered concrete hollow tunnel with 45-degree interior haunches, interlocking spigot lip, lifting pin sockets
+
+_outer_2d = rect2d(1.16, 1.06) | fillet2d(0.035)
+_hole_2d  = [
+  (-0.39, -0.22), (-0.27, -0.34), ( 0.27, -0.34), ( 0.39, -0.22),
+  ( 0.39,  0.22), ( 0.27,  0.34), (-0.27,  0.34), (-0.39,  0.22)
+]
+_main_shell = extrude2d(_outer_2d, -0.52, 0.52, holes=[_hole_2d]) | rot(90, 0, 0) | move(0, 0, 0.53)
+_spigot_2d = rect2d(1.00, 0.90) | fillet2d(0.025)
+_spigot = extrude2d(_spigot_2d, 0.50, 0.62, holes=[_hole_2d]) | rot(90, 0, 0) | move(0, 0, 0.53)
+
+box_culvert = _main_shell | add(_spigot) | mat("concrete", shader="noise", color="#c6c0b6", color2="#928b80", roughness=0.84, grime=0.45, dirt=0.42, wear=0.38, rough_var=0.48)
+
+# Steel/Brass Lifting Anchors on Top
+_anchor_l = torus(0.036, 0.011, segs=20) | rot(90, 0, 0) | move(-0.36, 0, 1.06)
+_anchor_r = torus(0.036, 0.011, segs=20) | rot(90, 0, 0) | move( 0.36, 0, 1.06)
+anchors = _anchor_l | add(_anchor_r) | mat("brass", color="#cfa044", metallic=0.90, roughness=0.25, wear=0.25)
+
+# Kencana Maroon Identification Plate
+_stripe = box(0.018, 0.68, 0.095, at=(0.585, 0, 0.53)) | bevel(all, 0.005, segs=2)
+maroon_badge = _stripe | mat("plastic", color="#662323", metallic=0.2, roughness=0.36, clearcoat=0.3, wear=0.25)
+
+world(top="#fff8ee", horizon="#e9dfd2", bottom="#5a4f46", strength=1.15)
+light("area", at=(-2.3, -2.7, 2.9), look=(0, 0, 0.53), power=480, size=1.9, color="#fff6ea")
+light("area", at=(2.5, 2.0, 2.4), look=(0, 0, 0.53), power=340, size=1.6, color="#ffe8cc")
+camera((1.88, -2.20, 1.25), (0, 0, 0.53), fov=35)
+render(size=(760, 760), spp=40, tonemap="agx", transparent=true, ground=false)

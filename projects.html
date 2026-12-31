@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semua Proyek — CV. Kencana Adhi Saka</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/kencana.css">
+</head>
+<body>
+<header class="hdr is-solid">
+  <div class="wrap hdr__in">
+    <a class="logo" href="index.html">
+      <img src="assets/img/logo-kencana.png" alt="CV. Kencana Adhi Saka">
+      <span class="logo__text"><span class="logo__name">Kencana Adhi Saka</span><span class="logo__sub">Piling &amp; Concrete Product</span></span>
+    </a>
+    <nav class="nav" id="site-nav">
+      <a class="link" href="index.html">Beranda</a>
+      <a class="link" href="index.html#layanan-kami">Layanan</a>
+      <a class="link is-active" href="projects.html">Proyek</a>
+      <a class="link" href="index.html#kontak">Kontak</a>
+    </nav>
+    <div class="hdr__tools">
+      <a class="btn btn--maroon btn--sm" href="index.html#kontak">Konsultasi Proyek</a>
+      <button class="ibtn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M4 16h16"/></svg>
+        <svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main style="padding-top:110px">
+  <section class="sec sec--tight">
+    <div class="wrap">
+      <a class="link" href="index.html#referensi-proyek" style="display:inline-block;margin-bottom:20px;color:var(--c1)">← Kembali ke Beranda</a>
+      <div class="sec-head" style="margin-bottom:32px">
+        <div>
+          <span class="eyebrow">Portfolio Kencana</span>
+          <h1 class="h2" style="margin-top:14px">Semua Referensi Proyek Kami.</h1>
+        </div>
+        <div class="sec-head__side">
+          <p class="lead">Saring portofolio pemancangan dan pengadaan beton precast berdasarkan kata kunci, layanan, atau sektor proyek.</p>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="form-card" style="margin-bottom:28px;padding:20px;margin-top:0">
+        <div class="filter-bar-grid">
+          <div class="field"><label for="q">Cari Proyek / Lokasi</label><input id="q" type="text" placeholder="Ketik nama proyek, klien, atau kota..."></div>
+          <div class="field"><label for="f-service">Layanan</label>
+            <select id="f-service">
+              <option value="">Semua Layanan</option>
+              <option value="pemancangan">Jasa Pemancangan</option>
+              <option value="produk-beton">Produk Beton Precast</option>
+            </select>
+          </div>
+          <div class="field"><label for="f-sector">Sektor</label>
+            <select id="f-sector">
+              <option value="">Semua Sektor</option>
+              <option value="komersial">Komersial</option>
+              <option value="pemerintahan">Pemerintahan</option>
+              <option value="industri">Industri</option>
+              <option value="real-estate">Real Estate</option>
+              <option value="infrastruktur">Infrastruktur</option>
+            </select>
+          </div>
+          <div class="field"><label for="f-year">Tahun</label>
+            <select id="f-year">
+              <option value="">Semua Tahun</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <p id="proj-count" style="font-size:14px;font-weight:700;color:var(--muted);margin-bottom:18px"></p>
+      <div class="proj-grid" id="all-projects-grid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__base" style="margin-top:0;border-top:0;padding-top:0">
+      <p>© 2026 CV. Kencana Adhi Saka · <a href="index.html" style="text-decoration:underline">Beranda</a> · <a href="index.html#kontak" style="text-decoration:underline">Kontak</a></p>
+      <div class="foot__social">
+        <a href="https://instagram.com/kencanaadhisaka" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://youtube.com/@kencanaadhisaka" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://linkedin.com/company/kencanaadhisaka" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/6282233222438?text=Halo%20CV.%20Kencana%20Adhi%20Saka%2C%20saya%20ingin%20konsultasi%20proyek." target="_blank" rel="noopener noreferrer">💬 Konsultasi WhatsApp</a>
+
+<script src="assets/js/data.js"></script>
+<script>
+  window.initKencanaCommon();
+  const grid = document.getElementById('all-projects-grid');
+  const countEl = document.getElementById('proj-count');
+  const qEl = document.getElementById('q');
+  const sEl = document.getElementById('f-service');
+  const secEl = document.getElementById('f-sector');
+  const yEl = document.getElementById('f-year');
+
+  function render() {
+    const q = qEl.value.trim().toLowerCase();
+    const list = window.KENCANA_DATA.projects.filter(p => {
+      if (sEl.value && p.serviceType !== sEl.value) return false;
+      if (secEl.value && p.sector !== secEl.value) return false;
+      if (yEl.value && p.year !== yEl.value) return false;
+      if (q && !(p.title + ' ' + p.location + ' ' + p.client).toLowerCase().includes(q)) return false;
+      return true;
+    });
+    countEl.textContent = `Menampilkan ${list.length} dari ${window.KENCANA_DATA.projects.length} proyek`;
+    grid.innerHTML = list.length ? list.map(p => `
+      <a class="pcard" href="project-detail.html?id=${p.id}">
+        <div class="pcard__img">
+          <img src="${p.image}" alt="${p.title}" loading="lazy">
+          <span class="pcard__tag">${p.year} · ${p.status}</span>
+          <span class="pcard__cut">
+            <i class="fil fil-tl" aria-hidden="true"></i>
+            <i class="fil fil-br" aria-hidden="true"></i>
+            📍 ${p.location}
+          </span>
+        </div>
+        <div class="pcard__body">
+          <h3 class="pcard__title">${p.title}</h3>
+          <div class="pcard__client">${p.client}</div>
+          <p class="pcard__desc">${p.description}</p>
+          <div class="pcard__chips">
+            ${p.technologies.slice(0, 2).map(t => `<span class="pcard__chip">${t}</span>`).join('')}
+          </div>
+          <div class="pcard__foot"><span>Lihat Studi Kasus Lengkap</span><span>→</span></div>
+        </div>
+      </a>
+    `).join('') : `<p style="grid-column:1/-1;text-align:center;padding:48px 0;color:var(--muted)">Tidak ada proyek yang cocok dengan filter Anda.</p>`;
+  }
+
+  [qEl, sEl, secEl, yEl].forEach(el => el.addEventListener('input', render));
+  render();
+</script>
+</body>
+</html>
